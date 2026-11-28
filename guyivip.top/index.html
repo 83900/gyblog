@@ -1,28 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <title>Seek4nothing - 技术博客 | 树莓派 | AI | 编程教程</title>
-    <meta name="description" content="Seek4nothing技术博客，专注于树莓派开发、人工智能、编程教程和技术分享。提供最新的技术资讯和实用的开发指南。">
-    <meta name="keywords" content="技术博客,树莓派,人工智能,AI,编程,教程,开发,技术分享,ollama,LLM,本地部署">
-    <meta name="author" content="Seek4nothing">
+    <title>俗人的博客 - 树莓派 · AI · 编程教程</title>
+    <meta name="description" content="俗人的博客（Seek4nothing），专注于树莓派开发、人工智能、Linux系统与实用编程教程的个人技术博客。">
+    <meta name="keywords" content="俗人的博客,Seek4nothing,技术博客,树莓派,人工智能,AI,编程,教程,开发,技术分享,ollama,LLM,本地部署">
+    <meta name="author" content="俗人的博客">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Seek4nothing - 技术博客">
-    <meta property="og:description" content="专注于树莓派开发、人工智能、编程教程和技术分享的技术博客">
+    <meta property="og:title" content="俗人的博客">
+    <meta property="og:description" content="专注于树莓派开发、人工智能、编程教程和技术分享的个人技术博客">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://guyivip.top/">
     <meta property="og:image" content="https://guyivip.top/images/logo.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Seek4nothing - 技术博客">
-    <meta name="twitter:description" content="专注于树莓派开发、人工智能、编程教程和技术分享的技术博客">
+    <meta name="twitter:title" content="俗人的博客">
+    <meta name="twitter:description" content="专注于树莓派开发、人工智能、编程教程和技术分享的个人技术博客">
     <link rel="canonical" href="https://guyivip.top/">
+
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Blog",
-      "name": "Seek4nothing技术博客",
+      "name": "俗人的博客",
+      "alternateName": "Seek4nothing技术博客",
       "description": "专注于技术分享的个人博客，涵盖树莓派、人工智能、Linux系统等技术内容",
       "url": "https://guyivip.top",
       "author": {
@@ -32,7 +34,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Seek4nothing技术博客",
+        "name": "俗人的博客",
         "logo": {
           "@type": "ImageObject",
           "url": "https://guyivip.top/images/logo.png"
@@ -40,629 +42,550 @@
       }
     }
     </script>
-    <!-- Stylesheets -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
 
-    <!--Favicon-->
+    <!-- Favicon -->
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
     <!-- Responsive -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Homepage Dedicated Stylesheet -->
+    <link rel="stylesheet" href="css/home-v3.css">
 </head>
 
 <body>
-    <div class="page-wrapper">
+    <!-- Top Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
 
-        <!-- Preloader -->
-        <div class="preloader"></div>
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
 
-        <!-- Main Header-->
-        <header class="main-header">
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a class="nav-link is-active" href="./index.html" aria-current="page">首页</a>
+                    </li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
 
-            <!--Header-Upper-->
-            <div class="header-upper">
-                <div class="auto-container">
-                    <div class="outer-container clearfix">
-                        <!--Logo Outer-->
-                        <div class="logo-outer">
-                            <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a class="is-active" href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Kinetic Editorial Hero -->
+        <section class="hero" id="hero">
+            <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="container">
+                <div class="hero-inner" id="hero-inner">
+                    <div class="hero-main">
+                        <div class="hero-kicker">
+                            <span class="hero-kicker__line" aria-hidden="true"></span>
+                            <span>树莓派 · AI · LINUX · 编程教程</span>
                         </div>
 
-                        <div class="top-left info-block left-aligned">
-                            <div class="inner">
-                                <!-- Hidden Nav Toggler -->
-                                <div class="nav-toggler">
-                                    <a class="mobile-nav-toggler"><i class="icon_menu"><img
-                                                src="images/icons/menu-icon.png" alt="" /></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="top-right info-block right-aligned">
-                            <!--Search Box-->
-                            <div class="search-box-outer">
-                                <div class="dropdown">
-                                    <button class="search-box-btn dropdown-toggle" type="button" id="dropdownMenu3"
-                                        data-bs-toggle="dropdown" aria-expanded="false"><img
-                                            src="images/icons/search-icon.png" alt="" /></button>
-                                    <ul class="dropdown-menu pull-right search-panel" aria-labelledby="dropdownMenu3">
-                                        <li class="panel-outer">
-                                            <div class="form-container">
-                                                <form method="post" action="blog.html">
-                                                    <div class="form-group">
-                                                        <input type="search" name="field-name" value=""
-                                                            placeholder="Search Here" required="">
-                                                        <button type="submit" class="search-btn"><span
-                                                                class="fa fa-search"></span></button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
+                        <h1 class="hero-title">
+                            <span class="reveal-mask">
+                                <span class="reveal-mask__inner" style="--delay: 0.08s">俗人的博客</span>
+                            </span>
+                        </h1>
 
-                    </div>
-                </div>
-            </div>
-            <!--End Header Upper-->
+                        <p class="hero-desc">
+                            记录树莓派开发、人工智能工具、Linux 系统与实用编程教程的个人技术博客，也收录亲手搭建的小项目与偶得的灵感摘录。
+                        </p>
 
-            <div class="header-lower">
-                <div class="auto-container">
-                    <div class="nav-outer clearfix">
-                        <!-- Main Menu -->
-                        <nav class="main-menu navbar-expand-md">
-                            <div class="navbar-header">
-                                <!-- Toggle Button -->
-                                <button class="navbar-toggler" type="button" data-toggle="collapse"
-                                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                    aria-expanded="false" aria-label="Toggle navigation">
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                            </div>
-
-                            <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
-                                <!--Nav-->
-                                <ul class="navigation clearfix">
-                                    <li class="current dropdown"><a href="./index.html">Home</a>
-
-                                    </li>
-                                    <li class="dropdown"><a href="#">Others</a>
-                                        <ul>
-                                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
-                                            <li><a href="share/login.html">虚拟股票交易</a></li>
-                                        </ul>
-                                    </li>
-
-                                    <li><a href="about.html">About Me</a></li>
-                                    <li><a href="resources.html">Resources</a></li>
-                                    <li><a href="contact.html">Contact</a></li>
-                                </ul>
-                            </div>
-                        </nav>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Menu  -->
-            <div class="mobile-menu">
-                <div class="menu-backdrop"></div>
-                <div class="close-btn"><span class="icon fa-remove"></span></div>
-
-                <nav class="menu-box">
-                    <div class="nav-logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                    <div class="menu-outer">
-                        <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
-                </nav>
-            </div>
-            <!-- End Mobile Menu -->
-
-        </header>
-        <!--End Main Header -->
-
-        <!--Main Slider-->
-        <section class="main-slider">
-            <div class="auto-container">
-                <div class="three-item-carousel owl-carousel owl-theme">
-
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-3.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
+                        <div class="hero-actions">
+                            <a class="btn btn-primary" href="#articles" data-magnetic="0.2">
+                                <span>开始阅读</span>
+                                <span class="icon-slot icon-slot--down" aria-hidden="true">
+                                    <svg viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 4.5V15.5M10 15.5L5.5 11M10 15.5L14.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <svg viewBox="0 0 20 20" fill="none">
+                                        <path d="M10 4.5V15.5M10 15.5L5.5 11M10 15.5L14.5 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                            </a>
+                            <a class="btn btn-ghost" href="resources.html" data-magnetic="0.16">实用资源</a>
+                            <a class="btn btn-ghost" href="about.html" data-magnetic="0.16">关于博主</a>
                         </div>
                     </div>
 
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-2.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
+                    <aside class="hero-aside" aria-label="博客收录概览">
+                        <div class="hero-stat">
+                            <span class="hero-stat__num">12</span>
+                            <span class="hero-stat__label">已收录文章</span>
                         </div>
-                    </div>
-
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-4.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat__num">04</span>
+                            <span class="hero-stat__label">内容主题分类</span>
                         </div>
-                    </div>
-
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-3.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-2.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!--Slide-->
-                    <div class="slide style-two">
-                        <figure class="image">
-                            <img src="images/resource/slide-4.jpg" alt="" />
-                        </figure>
-                        <div class="overlay-box">
-                            <div class="overlay-inner">
-                                <div class="content">
-                                    <div class="title"><a href="post-standard.html"></a></div>
-                                    <h2><a href="post-standard.html"></a></h2>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                    </aside>
                 </div>
             </div>
         </section>
-        <!--End Main Slider-->
 
-        <!--Sidebar Page Container-->
-        <div class="sidebar-page-container">
-            <div class="auto-container">
-                <div class="row clearfix">
+        <!-- Articles Section -->
+        <section class="posts-section" id="articles" aria-label="文章列表">
+            <div class="container">
+                <div class="toolbar">
+                    <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="按分类筛选文章">
+                        <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+                        <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">
+                            全部 <span class="filter-tab__count">12</span>
+                        </button>
+                        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="tech">
+                            TECH <span class="filter-tab__count">7</span>
+                        </button>
+                        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="ai">
+                            AI <span class="filter-tab__count">2</span>
+                        </button>
+                        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="inspiration">
+                            Inspiration <span class="filter-tab__count">2</span>
+                        </button>
+                        <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="app">
+                            APP <span class="filter-tab__count">1</span>
+                        </button>
+                    </div>
 
-                    <!--Content Side / Blog Single-->
-                    <div class="content-side col-lg-8 col-md-8 col-sm-12 col-xs-12">
-                        <div class="content-inner">
-                            <div class="row clearfix">
+                    <div class="toolbar-meta" id="posts-meta" aria-live="polite">第 1–6 篇 · 共 12 篇</div>
+                </div>
 
-                                <!--News Block Two-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news1.html"><img src="images/resource/news-1.png" alt="图" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="post-standard.html">Inspiration</a></div>
-                                            <h2><a href="news1.html">历年奥斯卡最佳电影经典台词</a></h2>
-                                            <div class="post-date">March 7, 2025</div>
-                                            <div class="text">网络摘录2010-2024奥斯卡获奖电影台词，中英对照（部分渣翻）</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news1.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                <!-- Posts Grid (Reverse Chronological Order, Curated Cover Framing) -->
+                <div class="posts-grid" id="posts-grid">
 
-                                <!--News Block Two-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news2.html"><img src="images/resource/news-2.png" alt="" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news2.html">TECH</a></div>
-                                            <h2><a href="news2.html">使用Gparted 为vmware的Linux虚拟机扩容</a></h2>
-                                            <div class="post-date">May 11, 2025</div>
-                                            <div class="text">看了巨多过时帖子后决定自个写一个指引</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news2.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news3.html"><img src="images/resource/news3.png" alt="树莓派5" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news3.html">TECH</a></div>
-                                            <h2><a href="news3.html">树莓派5使用ollama部署本地视觉LLM</a></h2>
-                                            <div class="post-date">September 01, 2025</div>
-                                            <div class="text">在树莓派5上部署本地大语言模型的完整教程</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news3.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news4.html"><img src="images/resource/news4.jpg" alt="树莓派5" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news4.html">TECH</a></div>
-                                            <h2><a href="news4.html">树莓派5实现LLM多模态输入教程</a></h2>
-                                            <div class="post-date">September 16, 2025</div>
-                                            <div class="text">详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news4.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image square-thumb">
-                                            <a href="WL_En.html"><img src="images/resource/slide-3.jpg"
-                                                    alt="WL App" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="WL_En.html">APP</a></div>
-                                            <h2><a href="WL_En.html">WanderLog 旅行日志 App 英文介绍</a></h2>
-                                            <div class="post-date">October 15, 2025</div>
-                                            <div class="text">我的应用程序介绍页，点击可查看详情与功能演示。</div>
-                                            <div class="btn-box text-center">
-                                                <a href="WL_En.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two: Git 教程（news5）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news5.html"><img src="images/resource/news-5.png" alt="Git 教程" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news5.html">TECH</a></div>
-                                            <h2><a href="news5.html">Git 本地到远程：初始化、推送与分支管理</a></h2>
-                                            <div class="post-date">November 20, 2025</div>
-                                            <div class="text">从零开始的 Git 命令行实战指南，覆盖初始化、远程、克隆、提交、推送、分支与冲突解决。</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news5.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two: Hermes 部署教程（news6）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news6.html"><img src="images/resource/news6.svg" alt="Hermes Agent" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news6.html">TECH</a></div>
-                                            <h2><a href="news6.html">Mac 从 0 开始部署 Hermes 完整教程</a></h2>
-                                            <div class="post-date">April 19, 2026</div>
-                                            <div class="text">详细教程：在 Mac 上从零开始部署 Hermes AI Agent，包括环境准备、项目拉取、基础配置、Web UI 部署、渠道接入和启动使用。</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news6.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- News Block Two: DeepSeek-R1（news8）
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news8.html"><img src="images/resource/news8-cover.svg" alt="DeepSeek-R1" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news8.html">AI</a></div>
-                                            <h2><a href="news8.html">DeepSeek-R1：开源推理大模型的里程碑</a></h2>
-                                            <div class="post-date">April 20, 2025</div>
-                                            <div class="text">深度求索开发的开源推理大模型，在数学推理、代码生成等任务上媲美顶级闭源模型</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news8.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div> -->
-
-                                <!--News Block Two: OpenAI Codex CLI（news9）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news9.html"><img src="images/resource/news9-cover.svg" alt="OpenAI Codex CLI" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news9.html">AI</a></div>
-                                            <h2><a href="news9.html">OpenAI Codex CLI：终端里的 AI 编程助手</a></h2>
-                                            <div class="post-date">April 20, 2026</div>
-                                            <div class="text">OpenAI 推出的轻量级终端编程助手，用 Rust 编写，直接在命令行中运行</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news9.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two: Roo-Code（news10）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news10.html"><img src="images/resource/news10-cover.svg" alt="Roo-Code" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news10.html">AI</a></div>
-                                            <h2><a href="news10.html">Roo-Code：你的 AI 编码队友</a></h2>
-                                            <div class="post-date">April 20, 2026</div>
-                                            <div class="text">开源的 AI 编码助手，Cursor 的免费替代品，支持多种 AI 模型</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news10.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two: LaTeX 教程（news11）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news11.html"><img src="images/resource/news11-cover.svg" alt="LaTeX 教程" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news11.html">TECH</a></div>
-                                            <h2><a href="news11.html">Mac 与 Windows 从零部署本地 LaTeX 完整教程</a></h2>
-                                            <div class="post-date">April 20, 2026</div>
-                                            <div class="text">从为什么要用 LaTeX 到进阶编译指令，一篇讲透 LaTeX 入门到进阶</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news11.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!--News Block Two: sharesim部署（news12）-->
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news12.html"><img src="./images/resource/news12-cover.png" alt="sharesim部署" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news12.html">TECH</a></div>
-                                            <h2><a href="news12.html">sharesim架构详解</a></h2>
-                                            <div class="post-date">April 20, 2026</div>
-                                            <div class="text">部署在本博客的自建ShareSim：虚拟股票交易系统架构拆解</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news12.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="news-block-two col-md-6 col-sm-6 col-xs-12">
-                                    <div class="inner-box">
-                                        <div class="image">
-                                            <a href="news13.html"><img src="./images/resource/news13-cover.png" alt="AI Agent 复盘" /></a>
-                                        </div>
-                                        <div class="lower-content">
-                                            <div class="title"><a href="news13.html">Inspiration</a></div>
-                                            <h2><a href="news13.html">别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex</a></h2>
-                                            <div class="post-date">April 24, 2026</div>
-                                            <div class="text">别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex</div>
-                                            <div class="btn-box text-center">
-                                                <a href="news13.html" class="theme-btn btn-style-two">Read More</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-
-
-
-
-                            </div><!-- end row clearfix -->
-
-                            <!-- Pagination Container -->
-                            <div id="pagination-controls" style="display:flex; align-items:center; justify-content:center; gap:16px; margin:30px 0 10px; font-family:inherit;">
-                                <button id="prev-page" onclick="goPage(currentPage-1)" style="padding:8px 20px; border:1px solid #ddd; background:#fff; cursor:pointer; border-radius:4px; font-size:14px; color:#333; transition:all 0.2s;">← Prev</button>
-                                <span id="page-info" style="font-size:15px; color:#555; min-width:80px; text-align:center;"></span>
-                                <button id="next-page" onclick="goPage(currentPage+1)" style="padding:8px 20px; border:1px solid #ddd; background:#fff; cursor:pointer; border-radius:4px; font-size:14px; color:#333; transition:all 0.2s;">Next →</button>
+                    <!-- 01 · news13 -->
+                    <article class="post-card" data-category="inspiration">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news13.html" style="--mat-bg: #f7f7f7;">
+                            <span class="post-card__index">01</span>
+                            <span class="post-card__latest">最新</span>
+                            <img src="./images/resource/news13-cover.png" alt="AI Agent 复盘" fetchpriority="high" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--inspiration" type="button" data-filter-target="inspiration">Inspiration</button>
+                                <time class="post-card__date" datetime="2026-04-24">2026 · 04 · 24</time>
                             </div>
-
-
-
+                            <h2 class="post-card__title">
+                                <a href="news13.html">别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex</a>
+                            </h2>
+                            <p class="post-card__excerpt">别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news13.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!--Sidebar-->
-                    <div class="sidebar-side col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                        <aside class="sidebar">
-
-                            <!--Social Media Widget-->
-                            <div class="sidebar-widget social-widget">
-                                <div class="inner-box">
-                                    <!--Social Icon Two-->
-                                    <ul class="social-icon-two">
-                                        <li><a href="#"><span class="icon fa fa-twitter"></span></a></li>
-                                        <li><a href="#"><span class="icon fa fa-pinterest-p"></span></a></li>
-                                        <li><a href="#"><span class="icon fa fa-facebook"></span></a></li>
-                                        <li><a href="#"><span class="icon fa fa-instagram"></span></a></li>
-                                    </ul>
-                                </div>
+                    <!-- 02 · news12 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media" href="news12.html" style="--mat-bg: #111111; --img-pos: center top;">
+                            <span class="post-card__index">02</span>
+                            <img src="./images/resource/news12-cover.png" alt="sharesim部署" fetchpriority="high" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2026-04-20">2026 · 04 · 20</time>
                             </div>
-
-                            <!--About Widget-->
-                            <div class="sidebar-widget about-widget">
-                                <h2>About The Author</h2>
-                                <div class="inner-box">
-                                    <div class="image">
-                                        <img src="" alt="博主不便出镜" />
-                                    </div>
-                                    <div class="text">懒得编简介了 <a href="about.html" class="icon fa fa-arrow-right"></a>
-                                    </div>
-                                </div>
+                            <h2 class="post-card__title">
+                                <a href="news12.html">sharesim架构详解</a>
+                            </h2>
+                            <p class="post-card__excerpt">部署在本博客的自建ShareSim：虚拟股票交易系统架构拆解</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news12.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
                             </div>
+                        </div>
+                    </article>
 
+                    <!-- 03 · news11 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news11.html" style="--mat-bg: #1d193a;">
+                            <span class="post-card__index">03</span>
+                            <img src="images/resource/news11-cover.svg" alt="LaTeX 教程" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2026-04-20">2026 · 04 · 20</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news11.html">Mac 与 Windows 从零部署本地 LaTeX 完整教程</a>
+                            </h2>
+                            <p class="post-card__excerpt">从为什么要用 LaTeX 到进阶编译指令，一篇讲透 LaTeX 入门到进阶</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news11.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
+                    <!-- 04 · news10 -->
+                    <article class="post-card" data-category="ai">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news10.html" style="--mat-bg: #234949;">
+                            <span class="post-card__index">04</span>
+                            <img src="images/resource/news10-cover.svg" alt="Roo-Code" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--ai" type="button" data-filter-target="ai">AI</button>
+                                <time class="post-card__date" datetime="2026-04-20">2026 · 04 · 20</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news10.html">Roo-Code：你的 AI 编码队友</a>
+                            </h2>
+                            <p class="post-card__excerpt">开源的 AI 编码助手，Cursor 的免费替代品，支持多种 AI 模型</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news10.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
-                            <!-- Gallery Widget -->
-                            <div class="sidebar-widget gallery-widget">
-                                <div class="single-item-carousel owl-carousel owl-theme">
+                    <!-- 05 · news9 -->
+                    <article class="post-card" data-category="ai">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news9.html" style="--mat-bg: #11121d;">
+                            <span class="post-card__index">05</span>
+                            <img src="images/resource/news9-cover.svg" alt="OpenAI Codex CLI" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--ai" type="button" data-filter-target="ai">AI</button>
+                                <time class="post-card__date" datetime="2026-04-20">2026 · 04 · 20</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news9.html">OpenAI Codex CLI：终端里的 AI 编程助手</a>
+                            </h2>
+                            <p class="post-card__excerpt">OpenAI 推出的轻量级终端编程助手，用 Rust 编写，直接在命令行中运行</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news9.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
+                    <!-- 06 · news6 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news6.html" style="--mat-bg: #6e63c4;">
+                            <span class="post-card__index">06</span>
+                            <img src="images/resource/news6.svg" alt="Hermes Agent" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2026-04-19">2026 · 04 · 19</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news6.html">Mac 从 0 开始部署 Hermes 完整教程</a>
+                            </h2>
+                            <p class="post-card__excerpt">详细教程：在 Mac 上从零开始部署 Hermes AI Agent，包括环境准备、项目拉取、基础配置、Web UI 部署、渠道接入和启动使用。</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news6.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
-                                    <!-- Category Widget -->
-                                    <div class="sidebar-widget category-widget">
-                                        <h2>Categories</h2>
-                                        <ul class="cat-list">
-                                            <li><a href="#">Travel</a></li>
-                                            <li><a href="#">Lifestyle</a></li>
-                                            <li><a href="#">Inspiration</a></li>
-                                            <li><a href="#">Tech</a></li>
-                                        </ul>
-                                    </div>
+                    <!-- 07 · news5 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news5.html" style="--mat-bg: #f0efe9;">
+                            <span class="post-card__index">07</span>
+                            <img src="images/resource/news-5.png" alt="Git 教程" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2025-11-20">2025 · 11 · 20</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news5.html">Git 本地到远程：初始化、推送与分支管理</a>
+                            </h2>
+                            <p class="post-card__excerpt">从零开始的 Git 命令行实战指南，覆盖初始化、远程、克隆、提交、推送、分支与冲突解决。</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news5.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
+                    <!-- 08 · WL_En -->
+                    <article class="post-card" data-category="app">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media" href="WL_En.html" style="--mat-bg: #171d29; --img-pos: center 45%;">
+                            <span class="post-card__index">08</span>
+                            <img src="images/resource/slide-3.jpg" alt="WL App" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--app" type="button" data-filter-target="app">APP</button>
+                                <time class="post-card__date" datetime="2025-10-15">2025 · 10 · 15</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="WL_En.html">WanderLog 旅行日志 App 英文介绍</a>
+                            </h2>
+                            <p class="post-card__excerpt">我的应用程序介绍页，点击可查看详情与功能演示。</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="WL_En.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
+                    <!-- 09 · news4 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media" href="news4.html" style="--mat-bg: #2a2825; --img-pos: center;">
+                            <span class="post-card__index">09</span>
+                            <img src="images/resource/news4.jpg" alt="树莓派5" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2025-09-16">2025 · 09 · 16</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news4.html">树莓派5实现LLM多模态输入教程</a>
+                            </h2>
+                            <p class="post-card__excerpt">详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news4.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
-                        </aside>
-                    </div>
+                    <!-- 10 · news3 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news3.html" style="--mat-bg: #ffffff;">
+                            <span class="post-card__index">10</span>
+                            <img src="images/resource/news3.png" alt="树莓派5" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2025-09-01">2025 · 09 · 01</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news3.html">树莓派5使用ollama部署本地视觉LLM</a>
+                            </h2>
+                            <p class="post-card__excerpt">在树莓派5上部署本地大语言模型的完整教程</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news3.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 11 · news2 -->
+                    <article class="post-card" data-category="tech">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media" href="news2.html" style="--mat-bg: #3b9bb8; --img-pos: center 55%;">
+                            <span class="post-card__index">11</span>
+                            <img src="images/resource/news-2.png" alt="使用Gparted 为vmware的Linux虚拟机扩容" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--tech" type="button" data-filter-target="tech">TECH</button>
+                                <time class="post-card__date" datetime="2025-05-11">2025 · 05 · 11</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news2.html">使用Gparted 为vmware的Linux虚拟机扩容</a>
+                            </h2>
+                            <p class="post-card__excerpt">看了巨多过时帖子后决定自个写一个指引</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news2.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 12 · news1 -->
+                    <article class="post-card" data-category="inspiration">
+                        <div class="post-card__sheen" aria-hidden="true"></div>
+                        <a class="post-card__media post-card__media--contain" href="news1.html" style="--mat-bg: #110803;">
+                            <span class="post-card__index">12</span>
+                            <img src="images/resource/news-1.png" alt="图" loading="lazy" decoding="async">
+                        </a>
+                        <div class="post-card__body">
+                            <div class="post-card__meta">
+                                <button class="badge badge--inspiration" type="button" data-filter-target="inspiration">Inspiration</button>
+                                <time class="post-card__date" datetime="2025-03-07">2025 · 03 · 07</time>
+                            </div>
+                            <h2 class="post-card__title">
+                                <a href="news1.html">历年奥斯卡最佳电影经典台词</a>
+                            </h2>
+                            <p class="post-card__excerpt">网络摘录2010-2024奥斯卡获奖电影台词，中英对照（部分渣翻）</p>
+                            <div class="post-card__footer">
+                                <a class="read-more" href="news1.html">
+                                    <span>阅读全文</span>
+                                    <span class="read-more__slot" aria-hidden="true">
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                        <svg viewBox="0 0 20 20" fill="none"><path d="M4.5 10H15.5M15.5 10L10.5 5M15.5 10L10.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 原首页已注释文章保留注释状态：news8 (DeepSeek-R1) -->
 
                 </div>
+
+                <!-- Pagination -->
+                <nav class="pagination" id="pagination" aria-label="文章分页">
+                    <button class="page-btn" type="button" id="prev-page">← 上一页</button>
+                    <div class="page-numbers" id="page-numbers"></div>
+                    <button class="page-btn" type="button" id="next-page">下一页 →</button>
+                </nav>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
             </div>
         </div>
+    </footer>
 
+    <!-- Floating Back to Top -->
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
 
-
-
-
-
-
-        <!--Main Footer-->
-
-        <!--Main Footer-->
-
-    </div>
-    <!--End pagewrapper-->
-
-    <!--Scroll to top-->
-    <div class="scroll-to-top scroll-to-target" data-target=".main-header"><span class="icon fa fa-hand-o-up"></span>
-    </div>
-
-    <script src="js/jquery.js"></script>
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.fancybox.pack.js"></script>
-    <script src="js/jquery.fancybox-media.js"></script>
-    <script src="js/owl.js"></script>
-    <script src="js/isotope.js"></script>
-    <script src="js/appear.js"></script>
-    <script src="js/wow.js"></script>
-    <script src="js/script.js"></script>
-    <script>
-    // === Blog Pagination ===
-    (function() {
-        var PER_PAGE = 6;
-        var blocks = document.querySelectorAll('.news-block-two');
-        var total = blocks.length;
-        var totalPages = Math.ceil(total / PER_PAGE);
-
-        window.currentPage = 1;
-
-        window.goPage = function(p) {
-            if (p < 1 || p > totalPages) return;
-            window.currentPage = p;
-
-            // Show/hide blocks
-            for (var i = 0; i < total; i++) {
-                var pageOfItem = Math.floor(i / PER_PAGE) + 1;
-                if (pageOfItem === window.currentPage) {
-                    blocks[i].style.display = '';
-                } else {
-                    blocks[i].style.display = 'none';
-                }
-            }
-
-            // Update page info
-            document.getElementById('page-info').textContent = window.currentPage + ' / ' + totalPages;
-
-            // Update button states
-            var prevBtn = document.getElementById('prev-page');
-            var nextBtn = document.getElementById('next-page');
-            prevBtn.style.opacity = window.currentPage <= 1 ? '0.4' : '1';
-            prevBtn.style.cursor = window.currentPage <= 1 ? 'default' : 'pointer';
-            nextBtn.style.opacity = window.currentPage >= totalPages ? '0.4' : '1';
-            nextBtn.style.cursor = window.currentPage >= totalPages ? 'default' : 'pointer';
-
-            // Scroll to news section
-            var container = document.querySelector('.content-inner .row.clearfix');
-            if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-
-        // Init
-        window.goPage(1);
-    })();
-    </script>
+    <!-- Homepage Dedicated Script -->
+    <script src="js/home-v3.js" defer></script>
 </body>
 
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <title>树莓派5实现LLM多模态输入 - Seek4nothing技术博客</title>
+    <title>树莓派5实现LLM多模态输入 - 俗人的博客</title>
     <meta name="description" content="详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南。">
     <meta property="og:title" content="树莓派5实现LLM多模态输入">
     <meta property="og:description" content="详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南。">
@@ -13,6 +13,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="树莓派5实现LLM多模态输入">
     <meta name="twitter:description" content="详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南。">
+    <meta name="keywords" content="树莓派5,LLM,多模态输入,麦克风,摄像头,人工智能,语音识别,图像识别,AI交互">
+    <meta name="author" content="Seek4nothing">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://guyivip.top/news4.html">
     <script type="application/ld+json">
 {
@@ -27,7 +30,7 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Seek4nothing技术博客",
+    "name": "俗人的博客",
     "logo": {
       "@type": "ImageObject",
       "url": "https://guyivip.top/images/logo.png"
@@ -43,61 +46,92 @@
 }
     </script>
 
-    <meta name="keywords" content="树莓派5,LLM,多模态输入,麦克风,摄像头,人工智能,语音识别,图像识别,AI交互">
-    <meta name="author" content="Seek4nothing">
-    <meta name="robots" content="index, follow">
-     <!-- Structured Data -->
-     <!-- Stylesheets -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
-
-    <!--Favicon-->
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <!-- Responsive -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/subpage-v3.css">
 </head>
 
 <body>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
 
-        <!-- Main Header-->
-        <header class="main-header">
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
 
-            <!--Header-Upper-->
-            <div class="header-upper">
-                <div class="auto-container">
-                    <div class="outer-container clearfix">
-                        <!--Logo Outer-->
-                        <div class="logo-outer">
-                            <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                        </div>
-                    </div>
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link" href="index.html">← 返回首页</a>
+                <div class="page-kicker">
+                    <span class="badge badge--tech">TECH</span>
+                    <span>2025.9.16</span>
+                    <span>·</span>
+                    <span id="reading-time">阅读中</span>
                 </div>
+                <h1 class="page-title">树莓派5实现LLM多模态输入</h1>
             </div>
+        </section>
 
-        </header>
-        <!--End Main Header -->
-
-        <div class="auto-container">
-            <div class="back-home" style="margin: 12px 0 6px;">
-                <a href="index.html" style="display:inline-flex; align-items:center; gap:6px; color:#6b7280; text-decoration:none;">← 返回主页</a>
-            </div>
-            <div class="row clearfix">
-<div class="content-inner">
-                    <!--Page Title-->
-                    <div class="sec-title">
-                        <div class="title">TECH</div>
-                        <h2>树莓派5实现LLM多模态输入</h2>
-                        <div class="post-date">2025.9.16</div>
-                    </div>
-
-                    <div class="about-section">
-                        <div class="auto-container">
-                            <p>
+        <section class="article-shell">
+            <div class="container">
+                <div class="article-layout" id="article-layout">
+                    <div>
+                        <article class="article-card">
+                            <div class="prose" id="article-prose">
+<p>
                                 <b style="font-size: 1.5rem;">
                                     ATTENTION：硬件准备：麦克风（免驱动USB麦克风），摄像头（笔者使用树莓派官方广角摄像头）。软件：使用Whisper环境识别音频。
                                 </b>
@@ -696,32 +730,57 @@ python3 api_main.py</code></pre>
                             <div class="alert alert-info">
                                 <strong>提示：</strong>建议先使用CLI方式进行测试，确保基础功能正常后再尝试API方式。
                             </div>
-
-                        </div>
+                            </div>
+                        </article>
+                    <nav class="article-nav" aria-label="相邻文章导航">
+                        <a class="article-nav__card" href="WL_En.html">
+                            <span class="article-nav__label">← 较新一篇</span>
+                            <span class="article-nav__title">WanderLog 旅行日志 App 英文介绍</span>
+                        </a>
+                        <a class="article-nav__card article-nav__card--next" href="news3.html">
+                            <span class="article-nav__label">较早一篇 →</span>
+                            <span class="article-nav__title">树莓派5使用ollama部署本地视觉LLM</span>
+                        </a>
+                    </nav>
                     </div>
+
+                    <aside class="article-toc" id="article-toc" aria-label="文章目录" hidden>
+                        <p class="article-toc__title">目录大纲</p>
+                        <ul class="article-toc__list" id="article-toc-list"></ul>
+                    </aside>
                 </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
         </div>
+    </footer>
 
-    <!--Main Footer-->
-    <div class="main-footer">
-        <div class="copyright">Copyright &copy 2025 俗人的blog. All rights reserved.</div>
-    </div>
-    <!--Main Footer-->
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
 
-    <!--Scroll to top-->
-    <div class="scroll-to-top scroll-to-target" data-target=".main-header"><span class="icon fa fa-hand-o-up"></span>
-    </div>
-
-    <script src="js/jquery.js"></script>
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.fancybox.pack.js"></script>
-    <script src="js/jquery.fancybox-media.js"></script>
-    <script src="js/owl.js"></script>
-    <script src="js/appear.js"></script>
-    <script src="js/wow.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/subpage-v3.js" defer></script>
 </body>
 
 </html>

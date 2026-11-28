@@ -1,373 +1,407 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WanderLog Travel Journal App - Project Demo</title>
+    <title>WanderLog Travel Journal App - 俗人的博客</title>
+    <meta name="description" content="WanderLog Travel Journal App project demo built with Kotlin on Android.">
+    <link rel="canonical" href="https://guyivip.top/WL_En.html">
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="css/subpage-v3.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .wl-deck {
+            padding: 36px 0 84px;
         }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            overflow-x: hidden;
-        }
-
         .presentation-container {
-            max-width: 1200px;
+            max-width: 1080px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 24px;
         }
-
         .slide {
-            background: white;
-            margin: 20px 0;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: var(--surface);
+            border: 1px solid var(--hairline);
+            margin: 0 0 28px;
+            padding: 40px 44px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
             opacity: 0;
-            transform: translateY(50px);
-            animation: slideIn 0.8s ease-out forwards;
+            transform: translateY(22px);
+            transition: opacity 0.65s var(--ease-expo), transform 0.65s var(--ease-expo), border-color 0.3s ease;
         }
-
-        @keyframes slideIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .slide.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-
-        .slide:nth-child(1) { animation-delay: 0.1s; }
-        .slide:nth-child(2) { animation-delay: 0.2s; }
-        .slide:nth-child(3) { animation-delay: 0.3s; }
-        .slide:nth-child(4) { animation-delay: 0.4s; }
-        .slide:nth-child(5) { animation-delay: 0.5s; }
-        .slide:nth-child(6) { animation-delay: 0.6s; }
-        .slide:nth-child(7) { animation-delay: 0.7s; }
-        .slide:nth-child(8) { animation-delay: 0.8s; }
-
-        h1 {
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 20px;
+        .slide h1 {
+            font-family: var(--font-serif);
+            color: var(--ink);
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 0 0 18px;
             text-align: center;
-            position: relative;
         }
-
-        h1::after {
-            content: '';
+        .slide h1::after {
+            content: "";
             display: block;
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            margin: 15px auto;
+            width: 64px;
+            height: 2.5px;
+            background: var(--vermilion);
+            margin: 16px auto 0;
             border-radius: 2px;
         }
-
-        h2 {
-            color: #34495e;
-            font-size: 2em;
-            margin-bottom: 25px;
-            border-left: 5px solid #3498db;
+        .slide h2 {
+            font-family: var(--font-serif);
+            color: var(--ink);
+            font-size: 26px;
+            margin: 0 0 22px;
+            border-left: 3.5px solid var(--vermilion);
+            padding-left: 16px;
+        }
+        .slide h3 {
+            color: var(--ink);
+            font-size: 19px;
+            margin: 24px 0 14px;
+        }
+        .slide h4 {
+            color: var(--ink);
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+        .slide ul {
             padding-left: 20px;
+            margin: 8px 0 0;
+            color: var(--ink-secondary);
         }
-
-        h3 {
-            color: #2980b9;
-            font-size: 1.4em;
-            margin: 20px 0 15px 0;
+        .slide li {
+            margin: 5px 0;
         }
-
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin: 30px 0;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
         }
-
         .feature-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            padding: 25px;
+            background: var(--paper);
+            padding: 22px;
             border-radius: 12px;
-            border-left: 5px solid #3498db;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--hairline);
+            border-left: 3px solid var(--vermilion);
+            transition: transform 0.3s var(--ease-expo), box-shadow 0.3s var(--ease-expo), border-color 0.25s ease;
         }
-
         .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--vermilion-border);
         }
-
         .feature-icon {
-            font-size: 2.5em;
-            margin-bottom: 15px;
+            font-size: 28px;
+            margin-bottom: 10px;
             display: block;
         }
-
         .tech-stack {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+            margin: 22px 0;
         }
-
         .tech-item {
-            background: #f8f9fa;
+            background: var(--paper);
             padding: 20px;
-            border-radius: 10px;
-            border: 2px solid #e9ecef;
-            transition: all 0.3s ease;
+            border-radius: 12px;
+            border: 1px solid var(--hairline);
+            transition: transform 0.28s var(--ease-expo), border-color 0.25s ease;
         }
-
         .tech-item:hover {
-            border-color: #3498db;
-            background: #e3f2fd;
+            transform: translateY(-3px);
+            border-color: var(--vermilion-border);
         }
-
         .timeline {
             position: relative;
-            margin: 30px 0;
+            margin: 24px 0;
         }
-
         .timeline::before {
-            content: '';
+            content: "";
             position: absolute;
-            left: 30px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(180deg, #3498db, #2980b9);
+            left: 14px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--hairline-strong);
         }
-
         .timeline-item {
             position: relative;
-            margin: 25px 0;
-            padding-left: 80px;
+            margin: 18px 0;
+            padding-left: 44px;
         }
-
         .timeline-item::before {
-            content: '';
+            content: "";
             position: absolute;
-            left: 22px;
-            top: 5px;
-            width: 17px;
-            height: 17px;
-            background: #3498db;
+            left: 8px;
+            top: 14px;
+            width: 14px;
+            height: 14px;
+            background: var(--vermilion);
             border-radius: 50%;
-            border: 3px solid white;
-            box-shadow: 0 0 0 3px #3498db;
+            border: 3px solid var(--surface);
+            box-shadow: 0 0 0 1.5px var(--vermilion);
         }
-
         .timeline-content {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            border-left: 4px solid #3498db;
-        }
-
-        .architecture-diagram {
-            background: #f8f9fa;
-            padding: 30px;
+            background: var(--paper);
+            padding: 18px 20px;
             border-radius: 12px;
-            margin: 25px 0;
+            border: 1px solid var(--hairline);
+        }
+        .architecture-diagram {
+            background: var(--paper);
+            padding: 24px;
+            border-radius: 14px;
+            border: 1px solid var(--hairline);
+            margin: 22px 0;
             text-align: center;
         }
-
         .layer {
-            background: white;
-            margin: 15px 0;
-            padding: 20px;
-            border-radius: 8px;
-            border: 2px solid #e9ecef;
-            position: relative;
+            background: var(--surface);
+            margin: 12px 0;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--hairline);
         }
-
         .layer-title {
-            font-weight: bold;
-            color: #2c3e50;
-            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
         }
-
         .database-schema {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
         }
-
         .table-card {
-            background: #f8f9fa;
-            border: 2px solid #dee2e6;
-            border-radius: 10px;
+            background: var(--paper);
+            border: 1px solid var(--hairline);
+            border-radius: 12px;
             overflow: hidden;
         }
-
         .table-header {
-            background: #3498db;
-            color: white;
-            padding: 15px;
-            font-weight: bold;
+            background: var(--ink);
+            color: #fcfbf8;
+            padding: 13px 16px;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: 14px;
             text-align: center;
         }
-
         .table-fields {
-            padding: 15px;
+            padding: 14px 16px;
         }
-
         .field {
-            padding: 8px 0;
-            border-bottom: 1px solid #dee2e6;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
+            padding: 7px 0;
+            border-bottom: 1px solid var(--hairline);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--ink-secondary);
         }
-
         .field:last-child {
             border-bottom: none;
         }
-
         .progress-bar {
-            background: #e9ecef;
-            border-radius: 10px;
+            background: var(--paper-deep);
+            border-radius: 999px;
             overflow: hidden;
             margin: 10px 0;
+            border: 1px solid var(--hairline);
         }
-
         .progress-fill {
-            height: 25px;
-            background: linear-gradient(90deg, #28a745, #20c997);
+            height: 24px;
+            background: linear-gradient(90deg, #161614 0%, #c84b31 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-weight: bold;
-            transition: width 2s ease-in-out;
+            color: #fcfbf8;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 600;
+            transition: width 1.1s var(--ease-expo);
         }
-
         .login-flow {
             display: flex;
             justify-content: space-around;
             align-items: center;
-            margin: 30px 0;
+            margin: 24px 0;
             flex-wrap: wrap;
+            gap: 12px;
         }
-
         .flow-step {
-            background: white;
-            border: 3px solid #3498db;
+            background: var(--surface);
+            border: 2px solid var(--ink);
             border-radius: 50%;
-            width: 120px;
-            height: 120px;
+            width: 112px;
+            height: 112px;
+            padding: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            font-weight: bold;
-            color: #3498db;
-            margin: 10px;
-            transition: all 0.3s ease;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink);
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-expo);
         }
-
         .flow-step:hover {
-            background: #3498db;
-            color: white;
-            transform: scale(1.1);
+            background: var(--vermilion);
+            border-color: var(--vermilion);
+            color: #fcfbf8;
+            transform: scale(1.06);
         }
-
         .map-features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin: 22px 0;
         }
-
         .map-feature {
             text-align: center;
             padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border: 2px solid #e9ecef;
-            transition: all 0.3s ease;
+            background: var(--paper);
+            border-radius: 12px;
+            border: 1px solid var(--hairline);
+            transition: border-color 0.25s ease, transform 0.28s var(--ease-expo);
         }
-
         .map-feature:hover {
-            border-color: #28a745;
-            background: #d4edda;
+            border-color: var(--vermilion-border);
+            transform: translateY(-3px);
         }
-
         .highlight {
-            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
-            padding: 20px;
-            border-radius: 10px;
+            background: #fbf3ef;
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
             margin: 20px 0;
-            border-left: 5px solid #ff6b6b;
+            border: 1px solid var(--hairline);
+            border-left: 3.5px solid var(--vermilion);
         }
-
+        .highlight h3 {
+            margin-top: 0;
+        }
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
+            gap: 16px;
+            margin: 24px 0 0;
         }
-
         .stat-card {
             text-align: center;
-            padding: 25px;
-            background: white;
-            border-radius: 10px;
-            border: 2px solid #e9ecef;
-            transition: all 0.3s ease;
+            padding: 22px 16px;
+            background: var(--paper);
+            border-radius: 12px;
+            border: 1px solid var(--hairline);
+            transition: border-color 0.25s ease, transform 0.28s var(--ease-expo);
         }
-
         .stat-card:hover {
-            border-color: #3498db;
-            transform: translateY(-5px);
+            border-color: var(--vermilion-border);
+            transform: translateY(-4px);
         }
-
         .stat-number {
-            font-size: 2.5em;
-            font-weight: bold;
-            color: #3498db;
+            font-family: var(--font-serif);
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--vermilion);
             display: block;
+            line-height: 1.1;
         }
-
         .stat-label {
-            color: #6c757d;
-            margin-top: 10px;
+            color: var(--ink-muted);
+            font-size: 13px;
+            margin-top: 8px;
         }
-
-        @media (max-width: 768px) {
+        @media (max-width: 740px) {
             .slide {
-                padding: 20px;
-                margin: 10px 0;
+                padding: 24px 20px;
             }
-            
-            h1 {
-                font-size: 2em;
-            }
-            
-            h2 {
-                font-size: 1.5em;
-            }
-            
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .login-flow {
-                flex-direction: column;
+            .presentation-container {
+                padding: 0 16px;
             }
         }
     </style>
 </head>
+
 <body>
-    <div class="presentation-container">
-        <!-- Cover -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link" href="index.html">← 返回首页</a>
+                <div class="page-kicker">
+                    <span class="badge badge--app">APP</span>
+                    <span>October 15, 2025</span>
+                    <span>·</span>
+                    <span>Project Showcase</span>
+                </div>
+                <h1 class="page-title">WanderLog 旅行日志 App 英文介绍</h1>
+            </div>
+        </section>
+
+        <section class="wl-deck">
+            <div class="presentation-container">
+<!-- Cover -->
         <div class="slide">
             <h1>🌟 WanderLog Travel Journal App</h1>
             <div style="text-align: center; margin: 40px 0;">
@@ -981,47 +1015,83 @@
                 </div>
             </div>
 
-            <div style="text-align: center; margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px;">
+            <div style="text-align: center; margin-top: 40px; padding: 30px; background: #161614; color: #fcfbf8; border-radius: 16px; border-left: 4px solid #c84b31;">
                 <h3 style="color: white; margin-bottom: 20px;">🚀 Let's start this exciting development journey!</h3>
                 <p style="font-size: 1.2em;">WanderLog — Record every trip, cherish every memory</p>
             </div>
         </div>
-    </div>
+                    <nav class="article-nav" aria-label="相邻文章导航">
+                        <a class="article-nav__card" href="news5.html">
+                            <span class="article-nav__label">← 较新一篇</span>
+                            <span class="article-nav__title">Git 本地到远程：初始化、推送与分支管理</span>
+                        </a>
+                        <a class="article-nav__card article-nav__card--next" href="news4.html">
+                            <span class="article-nav__label">较早一篇 →</span>
+                            <span class="article-nav__title">树莓派5实现LLM多模态输入教程</span>
+                        </a>
+                    </nav>
+            </div>
+        </section>
+    </main>
 
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <script src="js/subpage-v3.js" defer></script>
     <script>
-        // Simple interactions
-        document.addEventListener('DOMContentLoaded', function() {
-            // Progress bar animation
-            const progressBars = document.querySelectorAll('.progress-fill');
-            progressBars.forEach(bar => {
-                const width = bar.style.width;
+        document.addEventListener('DOMContentLoaded', function () {
+            var slides = document.querySelectorAll('.slide');
+            var bars = document.querySelectorAll('.progress-fill');
+
+            bars.forEach(function (bar) {
+                bar.dataset.targetWidth = bar.style.width || '100%';
                 bar.style.width = '0%';
-                setTimeout(() => {
-                    bar.style.width = width;
-                }, 1000);
             });
 
-            // Card hover effects
-            const cards = document.querySelectorAll('.feature-card, .tech-item, .stat-card');
-            cards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-5px) scale(1.02)';
-                });
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0) scale(1)';
-                });
-            });
-
-            // Smooth scroll
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
+            if ('IntersectionObserver' in window) {
+                var slideObs = new IntersectionObserver(function (entries, obs) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        entry.target.classList.add('is-visible');
+                        entry.target.querySelectorAll('.progress-fill').forEach(function (bar) {
+                            setTimeout(function () {
+                                bar.style.width = bar.dataset.targetWidth;
+                            }, 180);
+                        });
+                        obs.unobserve(entry.target);
                     });
-                });
-            });
+                }, { threshold: 0.08 });
+                slides.forEach(function (s) { slideObs.observe(s); });
+            } else {
+                slides.forEach(function (s) { s.classList.add('is-visible'); });
+                bars.forEach(function (b) { b.style.width = b.dataset.targetWidth; });
+            }
         });
     </script>
 </body>
+
 </html>

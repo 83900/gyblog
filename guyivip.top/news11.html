@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <title>Mac 与 Windows 从零部署本地 LaTeX 完整教程 - Seek4nothing技术博客</title>
+    <title>Mac 与 Windows 从零部署本地 LaTeX 完整教程 - 俗人的博客</title>
     <meta name="description" content="LaTeX 入门到进阶完整教程，涵盖安装配置、与 Word 的对比、AI 辅助写作、中英文排版规则及常用命令。">
     <meta property="og:title" content="Mac 与 Windows 从零部署本地 LaTeX 完整教程">
     <meta property="og:description" content="LaTeX 入门到进阶完整教程，涵盖安装配置、与 Word 的对比、AI 辅助写作、中英文排版规则及常用命令。">
@@ -13,6 +13,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mac 与 Windows 从零部署本地 LaTeX 完整教程">
     <meta name="twitter:description" content="LaTeX 入门到进阶完整教程，涵盖安装配置、与 Word 的对比、AI 辅助写作、中英文排版规则及常用命令。">
+    <meta name="keywords" content="LaTeX,TeXStudio,MiKTeX,MacTeX,排版,论文写作,PDF,Pandoc">
+    <meta name="author" content="Seek4nothing">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://guyivip.top/news11.html">
     <script type="application/ld+json">
 {
@@ -27,7 +30,7 @@
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Seek4nothing技术博客",
+    "name": "俗人的博客",
     "logo": {
       "@type": "ImageObject",
       "url": "https://guyivip.top/images/logo.png"
@@ -43,76 +46,91 @@
 }
     </script>
 
-    <meta name="keywords" content="LaTeX,TeXStudio,MiKTeX,MacTeX,排版,论文写作,PDF,Pandoc">
-    <meta name="author" content="Seek4nothing">
-    <meta name="robots" content="index, follow">
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
-    <style>
-        .latex-article { max-width: 800px; margin: 0 auto; font-size: 16px; line-height: 1.8; color: #333; }
-        .latex-article h2 { font-size: 24px; font-weight: 700; color: #1a1a2e; margin: 40px 0 20px; padding-bottom: 10px; border-bottom: 2px solid #4361ee; }
-        .latex-article h3 { font-size: 20px; font-weight: 600; color: #2d3436; margin: 30px 0 15px; }
-        .latex-article p { margin: 15px 0; }
-        .latex-article ul, .latex-article ol { margin: 15px 0; padding-left: 25px; }
-        .latex-article li { margin: 8px 0; }
-        .latex-article code { background: #f1f3f5; padding: 2px 6px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 14px; color: #e74c3c; }
-        .latex-article pre { background: #2d3436; color: #dfe6e9; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
-        .latex-article pre code { background: none; color: #dfe6e9; font-size: 14px; line-height: 1.6; }
-        .latex-article .tip-box { background: #e8f5e9; border-left: 4px solid #27ae60; padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
-        .latex-article .warn-box { background: #fff3e0; border-left: 4px solid #f39c12; padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
-        .latex-article .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 15px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; }
-        .latex-article table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-        .latex-article th { background: #4361ee; color: white; padding: 12px; text-align: left; }
-        .latex-article td { padding: 10px 12px; border-bottom: 1px solid #e0e0e0; }
-        .latex-article tr:hover { background: #f8f9fa; }
-        .latex-article img { max-width: 100%; height: auto; border-radius: 8px; margin: 15px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .latex-article .step-title { background: linear-gradient(135deg, #4361ee, #3a0ca3); color: white; padding: 15px 25px; border-radius: 8px; margin: 30px 0 15px; font-size: 18px; font-weight: 600; }
-        .latex-article .compare-table th:first-child { width: 25%; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/subpage-v3.css">
 </head>
+
 <body>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
 
-        <!-- Main Header-->
-        <header class="main-header">
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
 
-            <!--Header-Upper-->
-            <div class="header-upper">
-                <div class="auto-container">
-                    <div class="outer-container clearfix">
-                        <!--Logo Outer-->
-                        <div class="logo-outer">
-                            <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                        </div>
-                    </div>
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link" href="index.html">← 返回首页</a>
+                <div class="page-kicker">
+                    <span class="badge badge--tech">TECH</span>
+                    <span>April 20, 2026</span>
+                    <span>·</span>
+                    <span id="reading-time">阅读中</span>
                 </div>
+                <h1 class="page-title">Mac 与 Windows 从零部署本地 LaTeX 完整教程</h1>
             </div>
+        </section>
 
-        </header>
-        <!--End Main Header -->
-
-        <div class="auto-container">
-            <div class="back-home" style="margin: 12px 0 6px;">
-                <a href="index.html" style="display:inline-flex; align-items:center; gap:6px; color:#6b7280; text-decoration:none;">← 返回主页</a>
-            </div>
-            <div class="row clearfix">
-                <div class="content-inner">
-                    <div class="sec-title">
-                        <div class="title">TECH</div>
-                        <h2>Mac 与 Windows 从零部署本地 LaTeX 完整教程</h2>
-                        <div class="post-date">April 20, 2026</div>
-                    </div>
-
-                    <div class="about-section">
-                        <div class="auto-container">
-<div class="latex-article">
-
+        <section class="article-shell">
+            <div class="container">
+                <div class="article-layout" id="article-layout">
+                    <div>
+                        <article class="article-card">
+                            <div class="prose" id="article-prose">
 <h2>序言</h2>
 <p>写毕业论文的时候，你有没有经历过这种场景：调了一晚上的格式，目录突然乱了，参考文献顺序全错，图片飘到下一页去了。当时我就想，有没有一种工具能让我专注于<strong>写内容</strong>，而不是<strong>调格式</strong>？</p>
 <p>LaTeX 就是这个答案。它不像 Word 那样所见即所得——你写的不是最终的样子，而是告诉计算机"我要一个标题、一个表格、一段引用"，然后它帮你生成完美的排版。听起来反直觉，但用过之后你会发现：这才是学术写作该有的样子。</p>
@@ -395,33 +413,57 @@ latexmk -pvc -pdf main.tex</code></pre>
 <h2>结语</h2>
 <p>LaTeX 的学习曲线确实比 Word 陡，但一旦上手，你会发现它是<strong>写长文档的最佳工具</strong>。配合 AI 辅助（让 AI 帮你生成代码、修复错误），入门门槛已经大幅降低。</p>
 <p>建议从一个小项目开始：用 LaTeX 写一篇读书笔记或课程报告，边写边学。祝你排版愉快！</p>
-
                             </div>
-                        </div>
+                        </article>
+                    <nav class="article-nav" aria-label="相邻文章导航">
+                        <a class="article-nav__card" href="news12.html">
+                            <span class="article-nav__label">← 较新一篇</span>
+                            <span class="article-nav__title">sharesim架构详解</span>
+                        </a>
+                        <a class="article-nav__card article-nav__card--next" href="news10.html">
+                            <span class="article-nav__label">较早一篇 →</span>
+                            <span class="article-nav__title">Roo-Code：你的 AI 编码队友</span>
+                        </a>
+                    </nav>
                     </div>
+
+                    <aside class="article-toc" id="article-toc" aria-label="文章目录" hidden>
+                        <p class="article-toc__title">目录大纲</p>
+                        <ul class="article-toc__list" id="article-toc-list"></ul>
+                    </aside>
                 </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
         </div>
+    </footer>
 
-    <!--Main Footer-->
-    <div class="main-footer">
-        <div class="copyright">Copyright &copy 2025 俗人的blog. All rights reserved.</div>
-    </div>
-    <!--Main Footer-->
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
 
-    <!--Scroll to top-->
-    <div class="scroll-to-top scroll-to-target" data-target=".main-header"><span class="icon fa fa-hand-o-up"></span>
-    </div>
-
-    <script src="js/jquery.js"></script>
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.fancybox.pack.js"></script>
-    <script src="js/jquery.fancybox-media.js"></script>
-    <script src="js/owl.js"></script>
-    <script src="js/appear.js"></script>
-    <script src="js/wow.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/subpage-v3.js" defer></script>
 </body>
 
 </html>

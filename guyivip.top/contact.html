@@ -1,246 +1,172 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
+
 <head>
-<meta charset="utf-8">
-<title>俗人的blog | 联系我</title>
-<!-- Stylesheets -->
-<link href="css/bootstrap.css" rel="stylesheet">
-<link href="css/style.css" rel="stylesheet">
-<link href="css/responsive.css" rel="stylesheet">
+    <meta charset="utf-8">
+    <title>联系我 - 俗人的博客</title>
+    <meta name="description" content="通过 GitHub、哔哩哔哩或微信与俗人的博客博主联系交流。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://guyivip.top/contact.html">
 
-<style>
-.contact-info {
-    margin-top: 30px;
-}
-.contact-item {
-    margin-bottom: 40px;
-    padding: 20px;
-    border: 1px solid #e5e5e5;
-    border-radius: 8px;
-    background: #f9f9f9;
-}
-.contact-item h3 {
-    color: #333;
-    margin-bottom: 10px;
-}
-.contact-item h3 i {
-    margin-right: 10px;
-    color: #007bff;
-}
-.contact-item p {
-    color: #666;
-    margin-bottom: 15px;
-}
-.wechat-qr {
-    text-align: center;
-    margin-top: 15px;
-}
-.wechat-qr img {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 10px;
-    background: white;
-}
-</style>
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!--Favicon-->
-<link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-<link rel="icon" href="images/favicon.ico" type="image/x-icon">
-<!-- Responsive -->
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <link rel="stylesheet" href="css/subpage-v3.css">
 </head>
 
 <body>
-<div class="page-wrapper">
- 	
-    <!-- Preloader -->
-    <div class="preloader"></div>
- 	
-    <!-- Main Header-->
-    <header class="main-header">
-        
-        <!--Header-Upper-->
-        <div class="header-upper">
-        	<div class="auto-container">
-            	<div class="outer-container clearfix">
-                	<!--Logo Outer-->
-                    <div class="logo-outer">
-                        <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                    </div>
-                    
-                    <div class="top-left info-block left-aligned">
-                    	<div class="inner">
-                        	<!-- Hidden Nav Toggler -->
-                            <div class="nav-toggler">
-                                <a class="mobile-nav-toggler"><i class="icon_menu"><img src="images/icons/menu-icon.png" alt="" /></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="top-right info-block right-aligned">
-                    	<!--Search Box-->
-                        <div class="search-box-outer">
-                            <div class="dropdown">
-                                <button class="search-box-btn dropdown-toggle" type="button" id="dropdownMenu3" data-bs-toggle="dropdown" aria-expanded="false"><img src="images/icons/search-icon.png" alt="" /></button>
-                                <ul class="dropdown-menu pull-right search-panel" aria-labelledby="dropdownMenu3">
-                                    <li class="panel-outer">
-                                        <div class="form-container">
-                                            <form method="post" action="blog.html">
-                                                <div class="form-group">
-                                                    <input type="search" name="field-name" value="" placeholder="Search Here" required="">
-                                                    <button type="submit" class="search-btn"><span class="fa fa-search"></span></button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link is-active" href="contact.html" aria-current="page">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
         </div>
-        <!--End Header Upper-->
-        
-        <div class="header-lower">
-        	<div class="auto-container">
-                <div class="nav-outer clearfix">
-                    <!-- Main Menu -->
-					<nav class="main-menu navbar-expand-md">
-						<div class="navbar-header">
-                            <!-- Toggle Button -->    	
-                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-								<span class="icon-bar"></span>
-								<span class="icon-bar"></span>
-								<span class="icon-bar"></span>
-                            </button>
-                        </div>
-                        
-                        <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
-                            <!--Nav-->
-                            <ul class="navigation clearfix">
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="about.html">About Me</a></li>
-                                <li><a href="resources.html">Resources</a></li>
-                                <li class="current dropdown"><a href="contact.html">Contact</a></li>
-                            </ul>
-                        </div>
-                    </nav>
-                        
-                </div>
-            </div>
-        </div>
-        
-        <!-- Mobile Menu  -->
-		<div class="mobile-menu">
-			<div class="menu-backdrop"></div>
-			<div class="close-btn"><span class="icon fa-remove"></span></div>
-			
-			<nav class="menu-box">
-				<div class="nav-logo"><a href="index.html"><img src="images/logo-small.png" alt="" title=""></a></div>
-				<div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
-			</nav>
-		</div>
-		<!-- End Mobile Menu -->
-    
     </header>
-    <!--End Main Header -->
-    
-    <!--Sidebar Page Container-->
-    <div class="sidebar-page-container contact-page">
-    	<div class="auto-container">
-        	<div class="row clearfix">
-            	
-                <!--Content Side / News Single-->
-                <div class="content-side col-lg-8 col-md-8 col-sm-12 col-xs-12">
-                	<div class="content-inner">
-                        
-                        <h2>联系我</h2>
-                        <div class="text">
-                            <p>欢迎通过以下方式与我联系，分享技术心得或进行交流讨论。</p>
-                        </div>
-                        
-                        <!-- 联系方式 -->
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <h3><i class="fa fa-github"></i> GitHub</h3>
-                                <p>查看我的开源项目和代码仓库</p>
-                                <a href="https://github.com/83900/GuYi.git" target="_blank" class="theme-btn btn-style-one">访问 GitHub</a>
-                            </div>
-                            
-                            <div class="contact-item">
-                                <h3><i class="fa fa-video-camera"></i> 哔哩哔哩</h3>
-                                <p>观看我的技术分享视频和教程</p>
-                                <a href="https://space.bilibili.com/381365412?spm_id_from=333.1007.0.0" target="_blank" class="theme-btn btn-style-one">访问 B站</a>
-                            </div>
-                            
-                            <div class="contact-item">
-                                <h3><i class="fa fa-wechat"></i> 微信</h3>
-                                <p>扫描二维码添加微信好友</p>
-                                <div class="wechat-qr">
-                                    <img src="images/resource/wechat.jpg" alt="微信二维码" style="max-width: 200px;" />
-                                    <p><strong>微信号：</strong>13814262342</p>
-                                </div>
-                            </div>
-                        </div>
 
-                        
-                    </div>
-                </div>
-                
-                <!--Sidebar-->
-                <div class="sidebar-side col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                
-                    <aside class="sidebar">
-					
-                    	<!--Social Media Widget-->
-                    	<div class="sidebar-widget social-widget">
-                        	<div class="inner-box">
-                            	<!--Social Icon Two-->
-                                <ul class="social-icon-two">
-                                    <li><a href="https://github.com/83900/GuYi.git" target="_blank"><span class="icon fa fa-github"></span></a></li>
-                                    <li><a href="https://space.bilibili.com/381365412?spm_id_from=333.1007.0.0" target="_blank"><span class="icon fa fa-video-camera"></span></a></li>
-                                    <li><a href="#" onclick="alert('请扫描页面中的微信二维码')"><span class="icon fa fa-wechat"></span></a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    
-
-                        
-                    </aside>
-                    
-                </div>
-                
-            </div>
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a class="is-active" href="contact.html">联系</a></li>
+            </ul>
         </div>
     </div>
-    
 
-    
-    <!--Main Footer-->
-    <div class="main-footer">
-    	<div class="copyright">Copyright &copy 2025 俗人的blog. All rights reserved.</div>
-    </div>
-    <!--Main Footer-->
-    
-</div>
-<!--End pagewrapper-->
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link" href="index.html">← 返回首页</a>
+                <div class="page-kicker">
+                    <span class="badge badge--neutral">CONTACT</span>
+                    <span>俗人的博客</span>
+                </div>
+                <h1 class="page-title">联系我</h1>
+                <p class="page-lead">欢迎通过以下方式与我联系，分享技术心得或进行交流讨论。</p>
+            </div>
+        </section>
 
-<!--Scroll to top-->
-<div class="scroll-to-top scroll-to-target" data-target=".main-header"><span class="icon fa fa-hand-o-up"></span></div>
+        <section class="subpage-body">
+            <div class="container">
+                <div class="contact-grid">
+                    <article class="surface-card surface-card--interactive contact-card">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-1.02-.01-1.85-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.48A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+                            </svg>
+                        </span>
+                        <h3>GitHub</h3>
+                        <p>查看我的开源项目和代码仓库</p>
+                        <div class="contact-card__footer">
+                            <a class="btn btn-primary" href="https://github.com/83900/GuYi.git" target="_blank" rel="noopener noreferrer" data-magnetic="0.16">访问 GitHub ↗</a>
+                        </div>
+                    </article>
 
-<script src="js/jquery.js"></script>
-<script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-<script src="js/bootstrap.min.js"></script>
-<script src="js/jquery.fancybox.pack.js"></script>
-<script src="js/jquery.fancybox-media.js"></script>
-<script src="js/owl.js"></script>
-<script src="js/appear.js"></script>
-<script src="js/validate.js"></script>
-<script src="js/wow.js"></script>
-<script src="js/script.js"></script>
+                    <article class="surface-card surface-card--interactive contact-card">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="6" width="18" height="13" rx="3" />
+                                <path d="M8 3l3 3M16 3l-3 3" />
+                                <path d="M9 11v3M15 11v3" />
+                            </svg>
+                        </span>
+                        <h3>哔哩哔哩</h3>
+                        <p>观看我的技术分享视频和教程</p>
+                        <div class="contact-card__footer">
+                            <a class="btn btn-primary" href="https://space.bilibili.com/381365412?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" data-magnetic="0.16">访问 B站 ↗</a>
+                        </div>
+                    </article>
+
+                    <article class="surface-card surface-card--interactive contact-card">
+                        <span class="contact-card__icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9.5 16c-3.59 0-6.5-2.46-6.5-5.5S5.91 5 9.5 5 16 7.46 16 10.5c0 1.2-.44 2.3-1.2 3.2l.7 2.3-2.4-.9c-1.08.58-2.3.9-3.6.9Z" />
+                                <path d="M15.8 11.4c2.95.36 5.2 2.42 5.2 4.95 0 1.08-.4 2.08-1.08 2.88l.58 1.97-2.1-.78c-.84.42-1.8.68-2.85.68-2.64 0-4.86-1.56-5.38-3.66" />
+                            </svg>
+                        </span>
+                        <h3>微信</h3>
+                        <p>扫描二维码添加微信好友（点击二维码可放大）</p>
+                        <div class="wechat-qr-box">
+                            <img src="images/resource/wechat.jpg" alt="微信二维码" loading="lazy" decoding="async">
+                            <div class="wechat-id-row">
+                                <span>微信号：13814262342</span>
+                                <button class="copy-mini-btn" type="button" data-copy-text="13814262342">复制</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <script src="js/subpage-v3.js" defer></script>
 </body>
+
 </html>

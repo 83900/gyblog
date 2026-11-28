@@ -1,131 +1,115 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="utf-8">
-    <title>页面未找到 - Seek4nothing技术博客</title>
+    <title>页面未找到 - 俗人的博客</title>
     <meta name="description" content="抱歉，您访问的页面不存在。请返回首页或查看其他技术文章。">
     <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Stylesheets -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
-    
-    <!--Favicon-->
+
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    
-    <style>
-        .error-section {
-            padding: 100px 0;
-            text-align: center;
-        }
-        .error-code {
-            font-size: 120px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .error-message {
-            font-size: 24px;
-            color: #666;
-            margin-bottom: 30px;
-        }
-        .error-description {
-            font-size: 16px;
-            color: #888;
-            margin-bottom: 40px;
-        }
-        .back-home-btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-        .back-home-btn:hover {
-            background-color: #0056b3;
-            color: white;
-            text-decoration: none;
-        }
-        .recent-posts {
-            margin-top: 60px;
-        }
-        .recent-posts h3 {
-            margin-bottom: 30px;
-            color: #333;
-        }
-        .post-link {
-            display: block;
-            padding: 10px 0;
-            color: #007bff;
-            text-decoration: none;
-            border-bottom: 1px solid #eee;
-        }
-        .post-link:hover {
-            color: #0056b3;
-            text-decoration: none;
-        }
-    </style>
+    <link rel="stylesheet" href="css/subpage-v3.css">
 </head>
 
 <body>
-    <div class="page-wrapper">
-        <!-- Main Header-->
-        <header class="main-header">
-            <!--Header-Upper-->
-            <div class="header-upper">
-                <div class="auto-container">
-                    <div class="outer-container clearfix">
-                        <!--Logo Outer-->
-                        <div class="logo-outer">
-                            <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </header>
-        <!--End Main Header -->
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+    </div>
 
-        <!-- Error Section -->
-        <section class="error-section">
-            <div class="auto-container">
-                <div class="error-code">404</div>
-                <div class="error-message">页面未找到</div>
-                <div class="error-description">
-                    抱歉，您访问的页面不存在或已被移动。<br>
-                    请检查URL是否正确，或返回首页浏览其他内容。
-                </div>
-                <a href="index.html" class="back-home-btn">返回首页</a>
-                
-                <div class="recent-posts">
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resources.html">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <section class="error-stage">
+            <div class="container">
+                <div class="error-code">4<span>0</span>4</div>
+                <h1 class="page-title" style="margin-bottom: 12px;">页面未找到</h1>
+                <p class="page-lead" style="margin: 0 auto 30px;">抱歉，您访问的页面不存在或已被移动。请检查网址是否正确，或返回首页浏览其他文章。</p>
+                <a class="btn btn-primary" href="index.html" data-magnetic="0.18">返回首页</a>
+
+                <div class="surface-card error-list">
                     <h3>推荐阅读</h3>
-                    <div class="row">
-                        <div class="col-md-6 col-md-offset-3">
-                            <a href="news1.html" class="post-link">历年奥斯卡最佳电影经典台词</a>
-                            <a href="news2.html" class="post-link">使用Gparted为vmware的Linux虚拟机扩容</a>
-                            <a href="news3.html" class="post-link">树莓派5使用ollama部署本地视觉LLM教程</a>
-                            <a href="news4.html" class="post-link">树莓派5实现LLM多模态输入教程</a>
-                            <a href="about.html" class="post-link">关于我</a>
-                        </div>
-                    </div>
+                    <a href="news13.html"><span>别急着 All in AI Agent：用 Hermes 后的复盘</span><span>→</span></a>
+                    <a href="news12.html"><span>ShareSim：虚拟股票交易系统前后端架构拆解</span><span>→</span></a>
+                    <a href="news11.html"><span>Mac 与 Windows 从零部署本地 LaTeX 完整教程</span><span>→</span></a>
+                    <a href="news4.html"><span>树莓派5实现LLM多模态输入教程</span><span>→</span></a>
+                    <a href="news3.html"><span>树莓派5使用ollama部署本地视觉LLM教程</span><span>→</span></a>
+                    <a href="news1.html"><span>历年奥斯卡最佳电影经典台词</span><span>→</span></a>
+                    <a href="about.html"><span>关于我</span><span>→</span></a>
                 </div>
             </div>
         </section>
-        <!--End Error Section-->
+    </main>
 
-        <!--Main Footer-->
-        <div class="main-footer">
-            <div class="copyright">Copyright &copy 2025 俗人的blog. All rights reserved.</div>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
         </div>
-        <!--Main Footer-->
-    </div>
-    <!--End pagewrapper-->
+    </footer>
 
-    <script src="js/jquery.js"></script>
-    <script src="js/bootstrap.min.js"></script>
+    <script src="js/subpage-v3.js" defer></script>
 </body>
+
 </html>

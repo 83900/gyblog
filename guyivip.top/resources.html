@@ -1,236 +1,194 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8">
-    <title>资源与工具 - 俗人的blog</title>
-    <!-- Stylesheets -->
-    <link href="css/bootstrap.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="css/responsive.css" rel="stylesheet">
+    <title>资源与工具 - 俗人的博客</title>
+    <meta name="description" content="俗人的博客实用资源与在线小工具：文件下载、股票交易盈亏计算器与 HTML 手机预览工具。">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://guyivip.top/resources.html">
 
-    <!--Favicon-->
     <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-    <!-- Responsive -->
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
-    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
-    <style>
-        .preview-container {
-            margin-top: 20px;
-            border: 1px solid #ddd;
-            padding: 10px;
-            background: #f9f9f9;
-        }
-        .phone-preview {
-            width: 375px; /* iPhone X width */
-            height: 812px; /* iPhone X height */
-            border: 2px solid #000;
-            margin: 20px auto;
-            overflow: hidden;
-        }
-        .phone-preview iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/subpage-v3.css">
 </head>
 
 <body>
-    <div class="page-wrapper">
-
-        <!-- Preloader -->
-        <div class="preloader"></div>
-
-        <!-- Main Header-->
-        <header class="main-header">
-
-            <!--Header-Upper-->
-            <div class="header-upper">
-                <div class="auto-container">
-                    <div class="outer-container clearfix">
-                        <!--Logo Outer-->
-                        <div class="logo-outer">
-                            <div class="logo"><a href="index.html"><img src="images/logo.png" alt="" title=""></a></div>
-                        </div>
-
-                        <div class="top-left info-block left-aligned">
-                            <div class="inner">
-                                <!-- Hidden Nav Toggler -->
-                                <div class="nav-toggler">
-                                    <a class="mobile-nav-toggler"><i class="icon_menu"><img
-                                                src="images/icons/menu-icon.png" alt="" /></i></a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="top-right info-block right-aligned">
-                            <!--Search Box-->
-                            <div class="search-box-outer">
-                                <div class="dropdown">
-                                    <button class="search-box-btn dropdown-toggle" type="button" id="dropdownMenu3"
-                                        data-bs-toggle="dropdown" aria-expanded="false"><img
-                                            src="images/icons/search-icon.png" alt="" /></button>
-                                    <ul class="dropdown-menu pull-right search-panel" aria-labelledby="dropdownMenu3">
-                                        <li class="panel-outer">
-                                            <div class="form-container">
-                                                <form method="post" action="blog.html">
-                                                    <div class="form-group">
-                                                        <input type="search" name="field-name" value=""
-                                                            placeholder="Search Here" required="">
-                                                        <button type="submit" class="search-btn"><span
-                                                                class="fa fa-search"></span></button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-            <!--End Header Upper-->
-
-            <div class="header-lower">
-                <div class="auto-container">
-                    <div class="nav-outer clearfix">
-                        <!-- Main Menu -->
-                        <nav class="main-menu navbar-expand-md">
-                            <div class="navbar-header">
-                                <!-- Toggle Button -->
-                                <button class="navbar-toggler" type="button" data-toggle="collapse"
-                                    data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                                    aria-expanded="false" aria-label="Toggle navigation">
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                    <span class="icon-bar"></span>
-                                </button>
-                            </div>
-
-                            <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
-                                <!--Nav-->
-                                <ul class="navigation clearfix">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li class="dropdown"><a href="#">Others</a>
-<ul>
-<li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
-</ul>
-</li>
-                                    <li><a href="about.html">About Me</a></li>
-                                    <li class="current"><a href="resources.html">Resources</a></li>
-                                    <li><a href="contact.html">Contact</a></li>
-                                </ul>
-                            </div>
-                        </nav>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mobile Menu  -->
-            <div class="mobile-menu">
-                <div class="menu-backdrop"></div>
-                <div class="close-btn"><span class="icon fa-remove"></span></div>
-
-                <nav class="menu-box">
-                    <div class="nav-logo"><a href="index.html"><img src="images/logo-small.png" alt="" title=""></a>
-                    </div>
-                    <div class="menu-outer">
-                        <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
-                    </div>
-                </nav>
-            </div>
-            <!-- End Mobile Menu -->
-
-        </header>
-        <!--End Main Header -->
-
-        <div class="auto-container">
-            <div class="row clearfix">
-
-                <div class="content-inner">
-                    <!--Page Title-->
-                    <div class="sec-title">
-                        <div class="title">资源与工具</div>
-                        <h2>下载文件与HTML预览</h2>
-                    </div>
-
-                    <div class="about-section">
-                        <div class="auto-container">
-                            <h3>文件下载</h3>
-                            <p>这里列出了可供下载的文件。请点击链接下载。</p>
-                            <ul>
-                                <!-- 示例下载链接，您可以根据需要添加更多 -->
-                                <li><a href="files/example.zip" download>下载示例文件 (example.zip)</a></li>
-                                
-                            </ul>
-
-                            <h3>股票交易盈亏计算器</h3>
-                            <p>计算股票买卖的实际盈亏，考虑佣金、印花税、过户费等所有交易成本。</p>
-                            <div class="stock-calculator" style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <label for="buyPrice">买入价格 (元):</label>
-                                        <input type="number" id="buyPrice" step="0.001" placeholder="例: 10.500" style="width: 100%; padding: 8px; margin: 5px 0;">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="sellPrice">卖出价格 (元):</label>
-                                        <input type="number" id="sellPrice" step="0.001" placeholder="例: 11.200" style="width: 100%; padding: 8px; margin: 5px 0;">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label for="shares">交易股数:</label>
-                                        <input type="number" id="shares" value="100" placeholder="例: 100" style="width: 100%; padding: 8px; margin: 5px 0;">
-                                    </div>
-                                </div>
-                                <button onclick="calculateStockProfit()" class="btn btn-success" style="margin-top: 15px; padding: 10px 20px;">计算盈亏</button>
-                                <div id="stockResult" style="margin-top: 20px; display: none;">
-                                    <h4>计算结果</h4>
-                                    <div id="resultContent" style="background: white; padding: 15px; border-radius: 5px; border-left: 4px solid #28a745;"></div>
-                                </div>
-                            </div>
-
-                            <h3>HTML手机预览工具</h3>
-                            <p>在下面的文本框中输入您的HTML代码，然后点击"预览"按钮，在模拟手机视图中查看效果。</p>
-                            <textarea id="htmlInput" rows="10" style="width: 100%;"></textarea>
-                            <button onclick="previewHTML()" class="btn btn-primary" style="margin-top: 10px;">预览</button>
-                            <div class="preview-container">
-                                <div class="phone-preview">
-                                    <iframe id="previewFrame"></iframe>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!--Main Footer-->
-        <div class="main-footer">
-            <div class="copyright">Copyright &copy 2025 俗人的blog. All rights reserved.</div>
-        </div>
-        <!--Main Footer-->
-
-    </div>
-    <!--End pagewrapper-->
-
-    <!--Scroll to top-->
-    <div class="scroll-to-top scroll-to-target" data-target=".main-header"><span class="icon fa fa-hand-o-up"></span>
+    <div class="scroll-progress" aria-hidden="true">
+        <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
     </div>
 
-    <script src="js/jquery.js"></script>
-    <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/jquery.fancybox.pack.js"></script>
-    <script src="js/jquery.fancybox-media.js"></script>
-    <script src="js/owl.js"></script>
-    <script src="js/appear.js"></script>
-    <script src="js/wow.js"></script>
-    <script src="js/script.js"></script>
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="俗人的博客 首页" data-magnetic="0.14">
+                <span class="brand__seal" aria-hidden="true">俗</span>
+                <span class="brand__name">俗人的博客</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav" aria-label="主导航">
+                <span class="nav-hover-pill" id="nav-hover-pill" aria-hidden="true"></span>
+                <ul class="nav-list">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">首页</a></li>
+                    <li class="nav-item nav-dropdown" id="nav-others">
+                        <button class="nav-link" type="button" id="nav-others-btn" aria-haspopup="true" aria-expanded="false">
+                            <span>更多</span>
+                            <svg class="nav-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                        <ul class="dropdown-menu" aria-label="更多应用">
+                            <li><a href="badminton_scores.html">沃特福德羽毛球比分</a></li>
+                            <li><a href="share/login.html">虚拟股票交易</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">关于我</a></li>
+                    <li class="nav-item"><a class="nav-link is-active" href="resources.html" aria-current="page">资源</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">联系</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-drawer">
+                <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobile-drawer-backdrop"></div>
+        <div class="mobile-drawer__panel">
+            <ul class="mobile-nav-list">
+                <li><a href="./index.html">首页</a></li>
+                <li class="mobile-nav-group-title">更多</li>
+                <li class="mobile-nav-sub">
+                    <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                    <a href="share/login.html">虚拟股票交易</a>
+                </li>
+                <li><a href="about.html">关于我</a></li>
+                <li><a class="is-active" href="resources.html">资源</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a class="back-link" href="index.html">← 返回首页</a>
+                <div class="page-kicker">
+                    <span class="badge badge--neutral">RESOURCES</span>
+                    <span>俗人的博客</span>
+                </div>
+                <h1 class="page-title">资源与工具</h1>
+                <p class="page-lead">文件下载、股票交易盈亏计算器与 HTML 手机端实时预览工具。</p>
+            </div>
+        </section>
+
+        <section class="subpage-body">
+            <div class="container">
+                <div class="tools-stack">
+                    <!-- 1. File Downloads -->
+                    <section class="surface-card tool-card">
+                        <div class="tool-card__head">
+                            <h2>文件下载</h2>
+                            <span class="badge badge--neutral">FILES</span>
+                        </div>
+                        <p class="tool-card__desc">这里列出了可供下载的文件，请点击链接下载。</p>
+                        <ul class="download-list">
+                            <li class="download-item">
+                                <span>示例文件（<code>example.zip</code>）</span>
+                                <a class="btn btn-ghost" href="files/example.zip" download>下载文件 ↓</a>
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- 2. Stock Profit Calculator -->
+                    <section class="surface-card tool-card">
+                        <div class="tool-card__head">
+                            <h2>股票交易盈亏计算器</h2>
+                            <span class="badge badge--tech">CALCULATOR</span>
+                        </div>
+                        <p class="tool-card__desc">计算股票买卖的实际盈亏，考虑佣金（0.03%，最低 5 元）、印花税（卖出 0.1%）、过户费（0.002%）等所有交易成本。</p>
+
+                        <div class="form-grid-3">
+                            <div>
+                                <label class="field-label" for="buyPrice">买入价格（元）</label>
+                                <input class="field-input" type="number" id="buyPrice" step="0.001" placeholder="例: 10.500">
+                            </div>
+                            <div>
+                                <label class="field-label" for="sellPrice">卖出价格（元）</label>
+                                <input class="field-input" type="number" id="sellPrice" step="0.001" placeholder="例: 11.200">
+                            </div>
+                            <div>
+                                <label class="field-label" for="shares">交易股数</label>
+                                <input class="field-input" type="number" id="shares" value="100" placeholder="例: 100">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="calculateStockProfit()" class="btn btn-primary" data-magnetic="0.16">计算盈亏</button>
+
+                        <div id="stockResult" class="stock-result-panel" style="display: none;">
+                            <h4>计算结果</h4>
+                            <div id="resultContent"></div>
+                        </div>
+                    </section>
+
+                    <!-- 3. Mobile HTML Preview Tool -->
+                    <section class="surface-card tool-card">
+                        <div class="tool-card__head">
+                            <h2>HTML 手机预览工具</h2>
+                            <span class="badge badge--app">PREVIEW</span>
+                        </div>
+                        <p class="tool-card__desc">在下面的文本框中输入您的 HTML 代码，然后点击“预览”按钮，在模拟手机视图（375px 宽度）中查看效果。</p>
+
+                        <textarea class="field-textarea" id="htmlInput" rows="10" placeholder="在此输入 HTML 代码片段..."></textarea>
+
+                        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button type="button" onclick="previewHTML()" class="btn btn-primary" data-magnetic="0.16">运行预览</button>
+                            <button type="button" onclick="document.getElementById('htmlInput').value=''; previewHTML();" class="btn btn-ghost">清空</button>
+                        </div>
+
+                        <div class="phone-stage">
+                            <div class="phone-frame">
+                                <iframe id="previewFrame" title="HTML 手机模拟预览"></iframe>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-brand__title">俗人的博客</span>
+                <span class="footer-brand__domain">guyivip.top</span>
+            </div>
+            <div class="footer-links">
+                <a href="./index.html">首页</a>
+                <a href="badminton_scores.html">沃特福德羽毛球比分</a>
+                <a href="share/login.html">虚拟股票交易</a>
+                <a href="about.html">关于我</a>
+                <a href="resources.html">资源</a>
+                <a href="contact.html">联系</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" id="back-to-top" aria-label="返回顶部" data-magnetic="0.28">
+        <svg class="back-to-top__ring" viewBox="0 0 46 46" aria-hidden="true">
+            <circle class="back-to-top__track" cx="23" cy="23" r="21"></circle>
+            <circle class="back-to-top__fill" id="back-to-top-fill" cx="23" cy="23" r="21"></circle>
+        </svg>
+        <svg class="back-to-top__arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+    </button>
+
+    <script src="js/subpage-v3.js" defer></script>
     <script>
         function previewHTML() {
             var html = document.getElementById('htmlInput').value;
@@ -242,39 +200,32 @@
         }
 
         function calculateStockProfit() {
-            // 获取输入值
             const buyPrice = parseFloat(document.getElementById('buyPrice').value);
             const sellPrice = parseFloat(document.getElementById('sellPrice').value);
-            const shares = parseInt(document.getElementById('shares').value) || 100;
+            const shares = parseInt(document.getElementById('shares').value, 10) || 100;
 
-            // 验证输入
             if (!buyPrice || !sellPrice || buyPrice <= 0 || sellPrice <= 0 || shares <= 0) {
                 alert('请输入有效的买入价格、卖出价格和股数！');
                 return;
             }
 
-            // 交易费用设置
-            const commissionRate = 0.0003;  // 佣金费率 0.03%
-            const minCommission = 5.0;      // 最低佣金 5元
-            const stampTaxRate = 0.001;     // 印花税 0.1%（仅卖出收取）
-            const transferFeeRate = 0.00002; // 过户费 0.002%
+            const commissionRate = 0.0003;
+            const minCommission = 5.0;
+            const stampTaxRate = 0.001;
+            const transferFeeRate = 0.00002;
 
-            // 计算交易金额
             const buyAmount = buyPrice * shares;
             const sellAmount = sellPrice * shares;
 
-            // 计算买入费用
             const buyCommission = Math.max(buyAmount * commissionRate, minCommission);
             const buyTransferFee = buyAmount * transferFeeRate;
             const buyTotalFee = buyCommission + buyTransferFee;
 
-            // 计算卖出费用
             const sellCommission = Math.max(sellAmount * commissionRate, minCommission);
             const sellStampTax = sellAmount * stampTaxRate;
             const sellTransferFee = sellAmount * transferFeeRate;
             const sellTotalFee = sellCommission + sellStampTax + sellTransferFee;
 
-            // 总费用和盈亏
             const totalFee = buyTotalFee + sellTotalFee;
             const grossProfit = sellAmount - buyAmount;
             const netProfit = grossProfit - totalFee;
@@ -282,53 +233,51 @@
             const feeRate = (totalFee / buyAmount) * 100;
             const returnRate = (profitPerShare / buyPrice) * 100;
 
-            // 显示结果
             const resultDiv = document.getElementById('stockResult');
             const contentDiv = document.getElementById('resultContent');
-            
-            const profitColor = netProfit > 0 ? '#28a745' : netProfit < 0 ? '#dc3545' : '#6c757d';
+
+            const profitColor = netProfit > 0 ? '#22604d' : netProfit < 0 ? '#c84b31' : '#524e48';
             const profitIcon = netProfit > 0 ? '📈' : netProfit < 0 ? '📉' : '⚖️';
-            
+
             contentDiv.innerHTML = `
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="stock-result-grid">
                     <div>
                         <h5>💰 交易信息</h5>
-                        <p><strong>买入价格:</strong> ¥${buyPrice.toFixed(3)}</p>
-                        <p><strong>卖出价格:</strong> ¥${sellPrice.toFixed(3)}</p>
-                        <p><strong>交易股数:</strong> ${shares} 股</p>
-                        <p><strong>买入金额:</strong> ¥${buyAmount.toFixed(2)}</p>
-                        <p><strong>卖出金额:</strong> ¥${sellAmount.toFixed(2)}</p>
+                        <p><strong>买入价格：</strong>¥${buyPrice.toFixed(3)}</p>
+                        <p><strong>卖出价格：</strong>¥${sellPrice.toFixed(3)}</p>
+                        <p><strong>交易股数：</strong>${shares} 股</p>
+                        <p><strong>买入金额：</strong>¥${buyAmount.toFixed(2)}</p>
+                        <p><strong>卖出金额：</strong>¥${sellAmount.toFixed(2)}</p>
                     </div>
                     <div>
                         <h5>💸 费用明细</h5>
-                        <p><strong>买入佣金:</strong> ¥${buyCommission.toFixed(2)}</p>
-                        <p><strong>买入过户费:</strong> ¥${buyTransferFee.toFixed(2)}</p>
-                        <p><strong>卖出佣金:</strong> ¥${sellCommission.toFixed(2)}</p>
-                        <p><strong>印花税:</strong> ¥${sellStampTax.toFixed(2)}</p>
-                        <p><strong>卖出过户费:</strong> ¥${sellTransferFee.toFixed(2)}</p>
+                        <p><strong>买入佣金：</strong>¥${buyCommission.toFixed(2)}</p>
+                        <p><strong>买入过户费：</strong>¥${buyTransferFee.toFixed(2)}</p>
+                        <p><strong>卖出佣金：</strong>¥${sellCommission.toFixed(2)}</p>
+                        <p><strong>印花税：</strong>¥${sellStampTax.toFixed(2)}</p>
+                        <p><strong>卖出过户费：</strong>¥${sellTransferFee.toFixed(2)}</p>
                     </div>
                 </div>
-                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+                <div style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(22,22,20,0.16);">
                     <h5>${profitIcon} 盈亏分析</h5>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="stock-result-grid">
                         <div>
-                            <p><strong>总交易费用:</strong> ¥${totalFee.toFixed(2)}</p>
-                            <p><strong>费用率:</strong> ${feeRate.toFixed(3)}%</p>
-                            <p><strong>毛利润:</strong> ¥${grossProfit.toFixed(2)}</p>
+                            <p><strong>总交易费用：</strong>¥${totalFee.toFixed(2)}</p>
+                            <p><strong>费用率：</strong>${feeRate.toFixed(3)}%</p>
+                            <p><strong>毛利润：</strong>¥${grossProfit.toFixed(2)}</p>
                         </div>
                         <div>
-                            <p style="color: ${profitColor}; font-size: 18px;"><strong>净利润:</strong> ¥${netProfit.toFixed(2)}</p>
-                            <p style="color: ${profitColor}; font-size: 16px;"><strong>每股盈亏:</strong> ¥${profitPerShare.toFixed(4)}</p>
-                            <p style="color: ${profitColor}; font-size: 16px;"><strong>收益率:</strong> ${returnRate.toFixed(3)}%</p>
+                            <p style="color: ${profitColor}; font-size: 18px;"><strong>净利润：¥${netProfit.toFixed(2)}</strong></p>
+                            <p style="color: ${profitColor}; font-size: 15px;"><strong>每股盈亏：</strong>¥${profitPerShare.toFixed(4)}</p>
+                            <p style="color: ${profitColor}; font-size: 15px;"><strong>收益率：</strong>${returnRate.toFixed(3)}%</p>
                         </div>
                     </div>
                 </div>
-                <div style="margin-top: 15px; font-size: 12px; color: #6c757d;">
-                    <p><strong>费用说明:</strong></p>
-                    <p>• 佣金: 0.03% (最低5元，买卖双向收取) • 印花税: 0.1% (仅卖出时收取) • 过户费: 0.002% (买卖双向收取)</p>
-                </div>
+                <p style="margin-top: 14px; font-size: 12.5px; color: #847e75;">
+                    费用说明：佣金 0.03%（最低 5 元，买卖双向收取）· 印花税 0.1%（仅卖出收取）· 过户费 0.002%（买卖双向收取）
+                </p>
             `;
-            
+
             resultDiv.style.display = 'block';
         }
     </script>
