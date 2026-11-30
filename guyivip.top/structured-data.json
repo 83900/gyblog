@@ -1,17 +1,24 @@
 {
   "@context": "https://schema.org",
   "@type": "Blog",
-  "name": "Seek4nothing技术博客",
-  "description": "专注于技术分享的个人博客，涵盖树莓派、人工智能、Linux系统等技术内容",
-  "url": "https://guyivip.top",
+  "name": "俗人的博客",
+  "alternateName": "Seek4nothing技术博客",
+  "description": "专注于树莓派开发、人工智能、Linux系统与实用编程教程的个人技术博客",
+  "url": "https://guyivip.top/",
+  "inLanguage": "zh-CN",
   "author": {
     "@type": "Person",
-    "name": "Seek4nothing",
-    "description": "技术博主，摄影爱好者，热爱游泳和阅读"
+    "name": "俗人的博客",
+    "alternateName": "Seek4nothing",
+    "url": "https://guyivip.top/about.html",
+    "sameAs": [
+      "https://github.com/83900",
+      "https://space.bilibili.com/381365412"
+    ]
   },
   "publisher": {
     "@type": "Organization",
-    "name": "Seek4nothing技术博客",
+    "name": "俗人的博客",
     "logo": {
       "@type": "ImageObject",
       "url": "https://guyivip.top/images/logo.png"
@@ -20,51 +27,80 @@
   "blogPost": [
     {
       "@type": "BlogPosting",
-      "headline": "历年奥斯卡最佳电影经典台词",
-      "description": "收集整理历年奥斯卡最佳电影中的经典台词，包含阿甘正传、肖申克的救赎等经典影片",
-      "url": "https://guyivip.top/news1.html",
-      "datePublished": "2024-12-15",
-      "author": {
-        "@type": "Person",
-        "name": "Seek4nothing"
-      },
-      "image": "https://guyivip.top/images/resource/news1.png"
+      "headline": "别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex",
+      "url": "https://guyivip.top/news13.html",
+      "datePublished": "2026-04-24",
+      "image": "https://guyivip.top/images/resource/news13-cover.png"
     },
     {
       "@type": "BlogPosting",
-      "headline": "使用Gparted为vmware的Linux虚拟机扩容",
-      "description": "详细介绍如何使用Gparted工具为VMware中的Linux虚拟机进行磁盘扩容操作",
-      "url": "https://guyivip.top/news2.html",
-      "datePublished": "2024-12-10",
-      "author": {
-        "@type": "Person",
-        "name": "Seek4nothing"
-      },
-      "image": "https://guyivip.top/images/resource/news2.png"
+      "headline": "ShareSim：虚拟股票交易系统前后端架构拆解",
+      "url": "https://guyivip.top/news12.html",
+      "datePublished": "2026-04-20",
+      "image": "https://guyivip.top/images/resource/news12-cover.png"
     },
     {
       "@type": "BlogPosting",
-      "headline": "树莓派5使用ollama部署本地视觉LLM教程",
-      "description": "详细介绍如何在树莓派5上使用ollama部署本地视觉大语言模型，包含完整的安装配置和使用指南",
-      "url": "https://guyivip.top/news3.html",
-      "datePublished": "2025-01-15",
-      "author": {
-        "@type": "Person",
-        "name": "Seek4nothing"
-      },
-      "image": "https://guyivip.top/images/resource/news3.png"
+      "headline": "Mac 与 Windows 从零部署本地 LaTeX 完整教程",
+      "url": "https://guyivip.top/news11.html",
+      "datePublished": "2026-04-20",
+      "image": "https://guyivip.top/images/resource/news11-cover.svg"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Roo-Code：你的 AI 编码队友",
+      "url": "https://guyivip.top/news10.html",
+      "datePublished": "2026-04-20",
+      "image": "https://guyivip.top/images/resource/news10-cover.svg"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "OpenAI Codex CLI：终端里的 AI 编程助手",
+      "url": "https://guyivip.top/news9.html",
+      "datePublished": "2026-04-20",
+      "image": "https://guyivip.top/images/resource/news9-cover.svg"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Mac 从 0 开始部署 Hermes 完整教程",
+      "url": "https://guyivip.top/news6.html",
+      "datePublished": "2026-04-19",
+      "image": "https://guyivip.top/images/resource/news6.svg"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Git 本地到远程：初始化、推送与分支管理",
+      "url": "https://guyivip.top/news5.html",
+      "datePublished": "2025-11-20",
+      "image": "https://guyivip.top/images/resource/news-5.png"
     },
     {
       "@type": "BlogPosting",
       "headline": "树莓派5实现LLM多模态输入教程",
-      "description": "详细介绍如何在树莓派5上实现LLM多模态输入，包含麦克风和摄像头的配置使用指南",
       "url": "https://guyivip.top/news4.html",
       "datePublished": "2025-09-16",
-      "author": {
-        "@type": "Person",
-        "name": "Seek4nothing"
-      },
-      "image": "https://guyivip.top/images/resource/news4-fig1.png"
+      "image": "https://guyivip.top/images/resource/news4.jpg"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "树莓派5使用ollama部署本地视觉LLM",
+      "url": "https://guyivip.top/news3.html",
+      "datePublished": "2025-09-01",
+      "image": "https://guyivip.top/images/resource/news3.png"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "使用Gparted 为vmware的Linux虚拟机扩容",
+      "url": "https://guyivip.top/news2.html",
+      "datePublished": "2025-05-11",
+      "image": "https://guyivip.top/images/resource/news-2.png"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "历年奥斯卡最佳电影经典台词",
+      "url": "https://guyivip.top/news1.html",
+      "datePublished": "2025-03-07",
+      "image": "https://guyivip.top/images/resource/news-1.png"
     }
   ]
 }

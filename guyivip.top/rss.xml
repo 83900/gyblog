@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>俗人的博客</title>
+    <link>https://guyivip.top/</link>
+    <description>俗人的博客（Seek4nothing），专注于树莓派开发、人工智能、Linux系统与实用编程教程的个人技术博客。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 30 Nov 2026 19:00:00 +0000</lastBuildDate>
+    <atom:link href="https://guyivip.top/rss.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>别急着 All in AI Agent：我用 Hermes 一晚烧掉 500 万 Token 后，为什么回到 CC/Codex</title>
+      <link>https://guyivip.top/news13.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news13.html</guid>
+      <pubDate>Fri, 24 Apr 2026 08:00:00 +0800</pubDate>
+      <category>Inspiration</category>
+      <description>结合真实使用 Hermes 的经历，聊聊 AI Agent 的优势与短板，以及为什么多数日常开发优先回到 Claude Code 与 Codex。</description>
+    </item>
+    <item>
+      <title>ShareSim：虚拟股票交易系统前后端架构拆解</title>
+      <link>https://guyivip.top/news12.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news12.html</guid>
+      <pubDate>Mon, 20 Apr 2026 12:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>部署在本博客的自建 ShareSim 虚拟股票交易系统前后端架构拆解：静态主站、Nginx 反向代理、Flask + Gunicorn 与 SQLite 方案。</description>
+    </item>
+    <item>
+      <title>Mac 与 Windows 从零部署本地 LaTeX 完整教程</title>
+      <link>https://guyivip.top/news11.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news11.html</guid>
+      <pubDate>Mon, 20 Apr 2026 11:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>从为什么要用 LaTeX 到进阶编译指令，一篇讲透 Mac 与 Windows 本地 LaTeX 入门到进阶部署。</description>
+    </item>
+    <item>
+      <title>Roo-Code：你的 AI 编码队友</title>
+      <link>https://guyivip.top/news10.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news10.html</guid>
+      <pubDate>Mon, 20 Apr 2026 10:00:00 +0800</pubDate>
+      <category>AI</category>
+      <description>开源的 VS Code AI 编码助手 Roo-Code 简介、安装配置与使用场景介绍。</description>
+    </item>
+    <item>
+      <title>OpenAI Codex CLI：终端里的 AI 编程助手</title>
+      <link>https://guyivip.top/news9.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news9.html</guid>
+      <pubDate>Mon, 20 Apr 2026 09:00:00 +0800</pubDate>
+      <category>AI</category>
+      <description>OpenAI 推出的轻量级终端编程助手 Codex CLI，用 Rust 编写，直接在命令行中运行。</description>
+    </item>
+    <item>
+      <title>Mac 从 0 开始部署 Hermes 完整教程</title>
+      <link>https://guyivip.top/news6.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news6.html</guid>
+      <pubDate>Sun, 19 Apr 2026 08:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>在 Mac 上从零开始部署 Hermes AI Agent 的完整教程，涵盖环境准备、项目拉取、基础配置、Web UI 与渠道接入。</description>
+    </item>
+    <item>
+      <title>Git 本地到远程：初始化、推送与分支管理</title>
+      <link>https://guyivip.top/news5.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news5.html</guid>
+      <pubDate>Thu, 20 Nov 2025 08:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>从零开始的 Git 命令行实战指南，覆盖初始化、远程、克隆、提交、推送、分支与冲突解决。</description>
+    </item>
+    <item>
+      <title>WanderLog 旅行日志 App 英文介绍</title>
+      <link>https://guyivip.top/WL_En.html</link>
+      <guid isPermaLink="true">https://guyivip.top/WL_En.html</guid>
+      <pubDate>Wed, 15 Oct 2025 08:00:00 +0800</pubDate>
+      <category>APP</category>
+      <description>基于 Kotlin 开发的 Android 旅行日志应用 WanderLog 项目展示与架构介绍。</description>
+    </item>
+    <item>
+      <title>树莓派5实现LLM多模态输入教程</title>
+      <link>https://guyivip.top/news4.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news4.html</guid>
+      <pubDate>Tue, 16 Sep 2025 08:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>详细介绍如何在树莓派5上实现 LLM 多模态输入，包含麦克风 Whisper 语音识别和摄像头配置指南。</description>
+    </item>
+    <item>
+      <title>树莓派5使用ollama部署本地视觉LLM</title>
+      <link>https://guyivip.top/news3.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news3.html</guid>
+      <pubDate>Mon, 01 Sep 2025 08:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>在树莓派5（8GB）上部署 Ollama 本地大语言模型并配置 8G 交换空间的完整实操教程。</description>
+    </item>
+    <item>
+      <title>使用Gparted 为vmware的Linux虚拟机扩容</title>
+      <link>https://guyivip.top/news2.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news2.html</guid>
+      <pubDate>Sun, 11 May 2025 08:00:00 +0800</pubDate>
+      <category>TECH</category>
+      <description>基于 VMware Pro 17 与 Ubuntu 24.04，使用 Gparted 为 Linux 虚拟机安全扩容的简明指引。</description>
+    </item>
+    <item>
+      <title>历年奥斯卡最佳电影经典台词</title>
+      <link>https://guyivip.top/news1.html</link>
+      <guid isPermaLink="true">https://guyivip.top/news1.html</guid>
+      <pubDate>Fri, 07 Mar 2025 08:00:00 +0800</pubDate>
+      <category>Inspiration</category>
+      <description>收录 2010–2024 历年奥斯卡最佳获奖电影经典台词，中英对照摘录。</description>
+    </item>
+  </channel>
+</rss>
